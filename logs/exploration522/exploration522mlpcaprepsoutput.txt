@@ -1,0 +1,30 @@
+Phase E n=250 seed=3 val=0.6288 n_iter=457
+Phase E n=250 seed=4 val=0.6282 n_iter=486
+Phase E n=500 seed=3 val=0.7090 n_iter=428
+Phase E n=500 seed=4 val=0.6963 n_iter=450
+Phase E n=1000 seed=3 val=0.8037 n_iter=412
+Phase E n=1000 seed=4 val=0.7935 n_iter=409
+Phase E n=2000 seed=3 val=0.8598 n_iter=374
+Phase E n=2000 seed=4 val=0.8592 n_iter=408
+Phase E n=4000 seed=3 val=0.9075 n_iter=340
+Phase E n=4000 seed=4 val=0.9010 n_iter=348
+Phase E n=8000 seed=3 val=0.9355 n_iter=305
+Phase E n=8000 seed=4 val=0.9297 n_iter=299
+Phase E n=12000 seed=3 val=0.9295 n_iter=274
+Phase E n=12000 seed=4 val=0.9480 n_iter=293
+LR 0.0001 cap=150 split=0 val=0.8762 n_iter=150
+LR 0.0001 cap=5000 split=0 val=0.9359 n_iter=1211
+LR 0.0001 cap=150 split=1 val=0.8759 n_iter=150
+LR 0.0001 cap=5000 split=1 val=0.9441 n_iter=1278
+LR 0.0001 cap=150 split=2 val=0.8744 n_iter=150
+LR 0.0001 cap=5000 split=2 val=0.9522 n_iter=1196
+LR 0.0001 cap=150 split=3 val=0.8766 n_iter=150
+LR 0.0001 cap=5000 split=3 val=0.9537 n_iter=1280
+LR 0.0001 cap=150 split=4 val=0.8850 n_iter=150
+LR 0.0001 cap=5000 split=4 val=0.9487 n_iter=1337
+Phase F simple cap=150 seed=0 val=0.8520 n_iter=105
+Phase F simple cap=150 seed=1 val=0.8532 n_iter=150
+Phase F simple cap=150 seed=2 val=0.8545 n_iter=121
+Phase F simple cap=150 seed=3 val=0.8492 n_iter=150
+Phase F simple cap=150 seed=4 val=0.8650 n_iter=116
+cap repetitions locked: 29 new records; 6.0 min

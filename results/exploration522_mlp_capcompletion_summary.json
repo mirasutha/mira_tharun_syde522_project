@@ -1,0 +1,495 @@
+{
+  "status": "locked",
+  "max_iter": 1000,
+  "test_rows_read": true,
+  "validation_complete_before_test": true,
+  "phase_c": {
+    "architecture_grid": [
+      {
+        "depth": 1,
+        "width": 16,
+        "layers": [
+          16
+        ],
+        "old_val_accuracy": 0.8355,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.85625,
+        "highcap_n_iter": 780,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.020749999999999935
+      },
+      {
+        "depth": 1,
+        "width": 32,
+        "layers": [
+          32
+        ],
+        "old_val_accuracy": 0.88775,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.90825,
+        "highcap_n_iter": 833,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.020499999999999963
+      },
+      {
+        "depth": 1,
+        "width": 64,
+        "layers": [
+          64
+        ],
+        "old_val_accuracy": 0.92975,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.9345,
+        "highcap_n_iter": 781,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.004750000000000032
+      },
+      {
+        "depth": 1,
+        "width": 128,
+        "layers": [
+          128
+        ],
+        "old_val_accuracy": 0.94375,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.949,
+        "highcap_n_iter": 390,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.005249999999999977
+      },
+      {
+        "depth": 2,
+        "width": 16,
+        "layers": [
+          16,
+          16
+        ],
+        "old_val_accuracy": 0.845,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.869,
+        "highcap_n_iter": 698,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.02400000000000002
+      },
+      {
+        "depth": 2,
+        "width": 32,
+        "layers": [
+          32,
+          32
+        ],
+        "old_val_accuracy": 0.9145,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.91875,
+        "highcap_n_iter": 562,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.004249999999999976
+      },
+      {
+        "depth": 2,
+        "width": 64,
+        "layers": [
+          64,
+          64
+        ],
+        "old_val_accuracy": 0.94525,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.94875,
+        "highcap_n_iter": 277,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.0034999999999999476
+      },
+      {
+        "depth": 2,
+        "width": 128,
+        "layers": [
+          128,
+          128
+        ],
+        "old_val_accuracy": 0.9565,
+        "old_hit_150": false,
+        "highcap_val_accuracy": 0.9565,
+        "highcap_n_iter": 135,
+        "highcap_rerun": false,
+        "delta_accuracy": 0.0
+      },
+      {
+        "depth": 3,
+        "width": 16,
+        "layers": [
+          16,
+          16,
+          16
+        ],
+        "old_val_accuracy": 0.85225,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.875,
+        "highcap_n_iter": 643,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.022750000000000048
+      },
+      {
+        "depth": 3,
+        "width": 32,
+        "layers": [
+          32,
+          32,
+          32
+        ],
+        "old_val_accuracy": 0.9215,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.92625,
+        "highcap_n_iter": 359,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.004750000000000032
+      },
+      {
+        "depth": 3,
+        "width": 64,
+        "layers": [
+          64,
+          64,
+          64
+        ],
+        "old_val_accuracy": 0.95,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.929,
+        "highcap_n_iter": 158,
+        "highcap_rerun": true,
+        "delta_accuracy": -0.020999999999999908
+      },
+      {
+        "depth": 3,
+        "width": 128,
+        "layers": [
+          128,
+          128,
+          128
+        ],
+        "old_val_accuracy": 0.9595,
+        "old_hit_150": false,
+        "highcap_val_accuracy": 0.9595,
+        "highcap_n_iter": 110,
+        "highcap_rerun": false,
+        "delta_accuracy": 0.0
+      },
+      {
+        "depth": 4,
+        "width": 16,
+        "layers": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "old_val_accuracy": 0.8405,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.873,
+        "highcap_n_iter": 602,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.03249999999999997
+      },
+      {
+        "depth": 4,
+        "width": 32,
+        "layers": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "old_val_accuracy": 0.91975,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.92675,
+        "highcap_n_iter": 320,
+        "highcap_rerun": true,
+        "delta_accuracy": 0.007000000000000006
+      },
+      {
+        "depth": 4,
+        "width": 64,
+        "layers": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "old_val_accuracy": 0.95075,
+        "old_hit_150": false,
+        "highcap_val_accuracy": 0.95075,
+        "highcap_n_iter": 112,
+        "highcap_rerun": false,
+        "delta_accuracy": 0.0
+      },
+      {
+        "depth": 4,
+        "width": 128,
+        "layers": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "old_val_accuracy": 0.9585,
+        "old_hit_150": false,
+        "highcap_val_accuracy": 0.9585,
+        "highcap_n_iter": 74,
+        "highcap_rerun": false,
+        "delta_accuracy": 0.0
+      }
+    ],
+    "learning_rate_sweep": [
+      {
+        "lr": 0.0001,
+        "alpha_fixed": 0.0001,
+        "old_val_accuracy": 0.87375,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.9465,
+        "highcap_n_iter": 1000,
+        "highcap_source": "mlp_capcomplete_lr"
+      },
+      {
+        "lr": 0.0003,
+        "alpha_fixed": 0.0001,
+        "old_val_accuracy": 0.9285,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.9495,
+        "highcap_n_iter": 632,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "lr": 0.001,
+        "alpha_fixed": 0.0001,
+        "old_val_accuracy": 0.94525,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.94875,
+        "highcap_n_iter": 277,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "lr": 0.003,
+        "alpha_fixed": 0.0001,
+        "old_val_accuracy": 0.93425,
+        "old_hit_150": false,
+        "highcap_val_accuracy": 0.93,
+        "highcap_n_iter": 122,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "lr": 0.01,
+        "alpha_fixed": 0.0001,
+        "old_val_accuracy": 0.94925,
+        "old_hit_150": false,
+        "highcap_val_accuracy": 0.934,
+        "highcap_n_iter": 45,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "lr": 0.03,
+        "alpha_fixed": 0.0001,
+        "old_val_accuracy": 0.91225,
+        "old_hit_150": false,
+        "highcap_val_accuracy": 0.9135,
+        "highcap_n_iter": 38,
+        "highcap_source": "mlp_long_screen"
+      }
+    ],
+    "alpha_sweep": [
+      {
+        "alpha": 0,
+        "lr_fixed": 0.001,
+        "old_val_accuracy": 0.94375,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.9465,
+        "highcap_n_iter": 277,
+        "highcap_source": "mlp_capcomplete_alpha"
+      },
+      {
+        "alpha": 1e-05,
+        "lr_fixed": 0.001,
+        "old_val_accuracy": 0.9445,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.9475,
+        "highcap_n_iter": 298,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "alpha": 0.0001,
+        "lr_fixed": 0.001,
+        "old_val_accuracy": 0.94525,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.94875,
+        "highcap_n_iter": 277,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "alpha": 0.001,
+        "lr_fixed": 0.001,
+        "old_val_accuracy": 0.94475,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.9495,
+        "highcap_n_iter": 287,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "alpha": 0.01,
+        "lr_fixed": 0.001,
+        "old_val_accuracy": 0.9455,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.9495,
+        "highcap_n_iter": 268,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "alpha": 0.1,
+        "lr_fixed": 0.001,
+        "old_val_accuracy": 0.94775,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.95125,
+        "highcap_n_iter": 301,
+        "highcap_source": "mlp_long_screen"
+      },
+      {
+        "alpha": 1,
+        "lr_fixed": 0.001,
+        "old_val_accuracy": 0.89325,
+        "old_hit_150": true,
+        "highcap_val_accuracy": 0.8955,
+        "highcap_n_iter": 170,
+        "highcap_source": "mlp_long_screen"
+      }
+    ],
+    "rerun_fit_count": 13,
+    "note": "The 1,000-ceiling joint-grid fit is reused when its full architecture and hyperparameters match exactly."
+  },
+  "phase_f": {
+    "MLP, simple": {
+      "old_150_mean": 0.8548,
+      "old_150_sd": 0.005388413495640449,
+      "highcap_n": 5,
+      "highcap_mean": 0.8548,
+      "highcap_sd": 0.00675721836261045,
+      "highcap_mean_n_iter": 143.0,
+      "highcap_capped_fits": 0
+    },
+    "MLP, medium": {
+      "old_150_mean": 0.9431,
+      "old_150_sd": 0.006384747449977927,
+      "highcap_n": 5,
+      "highcap_mean": 0.9442,
+      "highcap_sd": 0.004484417464955707,
+      "highcap_mean_n_iter": 60.6,
+      "highcap_capped_fits": 0
+    },
+    "MLP, deep": {
+      "old_150_mean": 0.9443499999999998,
+      "old_150_sd": 0.0031882597133859663,
+      "highcap_n": 5,
+      "highcap_mean": 0.9429000000000001,
+      "highcap_sd": 0.0031488092987667637,
+      "highcap_mean_n_iter": 42.6,
+      "highcap_capped_fits": 0
+    }
+  },
+  "phase_e": {
+    "250": {
+      "old_150_mean": 0.604,
+      "old_150_sd": 0.0015411035007422546,
+      "highcap_n": 3,
+      "highcap_mean": 0.6199166666666667,
+      "highcap_sd": 0.0031776126608229474,
+      "highcap_mean_n_iter": 474.3333333333333,
+      "highcap_capped_fits": 0
+    },
+    "500": {
+      "old_150_mean": 0.6942499999999999,
+      "old_150_sd": 0.00020412414523195436,
+      "highcap_n": 3,
+      "highcap_mean": 0.7053333333333334,
+      "highcap_sd": 0.0035959081683985396,
+      "highcap_mean_n_iter": 420.3333333333333,
+      "highcap_capped_fits": 0
+    },
+    "1000": {
+      "old_150_mean": 0.7804166666666665,
+      "old_150_sd": 0.0018856180831640762,
+      "highcap_n": 3,
+      "highcap_mean": 0.7885833333333333,
+      "highcap_sd": 0.00258467706987846,
+      "highcap_mean_n_iter": 397.3333333333333,
+      "highcap_capped_fits": 0
+    },
+    "2000": {
+      "old_150_mean": 0.8488333333333333,
+      "old_150_sd": 0.002084999333866144,
+      "highcap_n": 3,
+      "highcap_mean": 0.8588333333333334,
+      "highcap_sd": 0.002535854009117191,
+      "highcap_mean_n_iter": 364.6666666666667,
+      "highcap_capped_fits": 0
+    },
+    "4000": {
+      "old_150_mean": 0.899,
+      "old_150_sd": 0.0014288690166235445,
+      "highcap_n": 3,
+      "highcap_mean": 0.9058333333333333,
+      "highcap_sd": 0.0022577028640239907,
+      "highcap_mean_n_iter": 345.6666666666667,
+      "highcap_capped_fits": 0
+    },
+    "8000": {
+      "old_150_mean": 0.9306666666666666,
+      "old_150_sd": 0.00399131000494267,
+      "highcap_n": 3,
+      "highcap_mean": 0.9331666666666667,
+      "highcap_sd": 0.0017360555546666282,
+      "highcap_mean_n_iter": 310.0,
+      "highcap_capped_fits": 0
+    },
+    "12000": {
+      "old_150_mean": 0.9435833333333333,
+      "old_150_sd": 0.0012472191289246482,
+      "highcap_n": 3,
+      "highcap_mean": 0.94625,
+      "highcap_sd": 0.002406588179698954,
+      "highcap_mean_n_iter": 263.0,
+      "highcap_capped_fits": 0
+    }
+  },
+  "final_simple_test": {
+    "config": {
+      "layers": [
+        16
+      ],
+      "lr": 0.01,
+      "alpha": 0.1,
+      "max_iter": 1000
+    },
+    "seeds": 5,
+    "test_accuracy_mean": 0.84845,
+    "test_accuracy_sd": 0.003515679166249377,
+    "test_bootstrap_ci_low": 0.8387475,
+    "test_bootstrap_ci_high": 0.8572512499999999,
+    "macro_f1_mean": 0.84876056496729,
+    "noleak_accuracy_mean": 0.8339779005524862,
+    "mean_n_iter": 145.6,
+    "capped_fits": 0,
+    "old_150_test_accuracy_mean": 0.84925,
+    "old_150_per_seed_n_iter": [
+      132,
+      144,
+      150,
+      113,
+      147
+    ],
+    "note": "Post-lock test-only sensitivity update; prior final.json remains unchanged."
+  },
+  "n_records": 54,
+  "wall_seconds": 335.41047306731343,
+  "notes": [
+    "All outputs are additive; prior results files were not overwritten.",
+    "1,000 is a high ceiling. Default MLP training-loss convergence remains active.",
+    "Phase E reproduces the original seven training sizes and three seeds; it adds no sizes.",
+    "GPUs are not used because scikit-learn MLPClassifier is CPU-based."
+  ]
+}

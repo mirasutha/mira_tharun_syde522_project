@@ -1,0 +1,670 @@
+{
+  "status": "locked",
+  "screen_complete": true,
+  "repetitions_complete": true,
+  "max_iter": 1000,
+  "early_stopping": false,
+  "stopping": "scikit-learn training-loss convergence at tol=1e-4, 10 no-improvement epochs, or max_iter=1000",
+  "test_rows_read": false,
+  "screening_top6": [
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 1,
+      "mean_accuracy": 0.95775,
+      "sd_accuracy": 0.0,
+      "mean_n_iter": 146.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 40.53857300803065,
+      "mean_predict_seconds": 0.004972267895936966
+    },
+    {
+      "config": {
+        "alpha": 1e-05,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 1,
+      "mean_accuracy": 0.95275,
+      "sd_accuracy": 0.0,
+      "mean_n_iter": 147.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 39.35455805202946,
+      "mean_predict_seconds": 0.006033317185938358
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.0003,
+        "max_iter": 1000
+      },
+      "n": 1,
+      "mean_accuracy": 0.9525,
+      "sd_accuracy": 0.0,
+      "mean_n_iter": 743.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 209.01143718510866,
+      "mean_predict_seconds": 0.0038445922546088696
+    },
+    {
+      "config": {
+        "alpha": 1e-05,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.0003,
+        "max_iter": 1000
+      },
+      "n": 1,
+      "mean_accuracy": 0.95125,
+      "sd_accuracy": 0.0,
+      "mean_n_iter": 632.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 192.50183214107528,
+      "mean_predict_seconds": 0.0053618429228663445
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.001,
+        "max_iter": 1000
+      },
+      "n": 1,
+      "mean_accuracy": 0.95125,
+      "sd_accuracy": 0.0,
+      "mean_n_iter": 301.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 81.75806751986966,
+      "mean_predict_seconds": 0.005982017610222101
+    },
+    {
+      "config": {
+        "alpha": 0.001,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.0003,
+        "max_iter": 1000
+      },
+      "n": 1,
+      "mean_accuracy": 0.95025,
+      "sd_accuracy": 0.0,
+      "mean_n_iter": 632.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 192.02151538804173,
+      "mean_predict_seconds": 0.00625261664390564
+    }
+  ],
+  "selected_long_cap_configs": [
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.003,
+      "alpha": 0.1,
+      "max_iter": 1000
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.001,
+      "alpha": 0.0001,
+      "max_iter": 1000
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.0003,
+      "alpha": 0.1,
+      "max_iter": 1000
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.01,
+      "alpha": 0.1,
+      "max_iter": 1000
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.003,
+      "alpha": 1e-05,
+      "max_iter": 1000
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.0003,
+      "alpha": 1.0,
+      "max_iter": 1000
+    }
+  ],
+  "selected_long_cap_best": {
+    "lr": 0.003,
+    "alpha": 0.1
+  },
+  "repeated_metrics": [
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9548750000000001,
+      "sd_accuracy": 0.00398186679308772,
+      "mean_n_iter": 155.95,
+      "capped_fits": 0,
+      "mean_fit_seconds": 64.00475648983847,
+      "mean_predict_seconds": 0.006074420851655304
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.001,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9548125000000001,
+      "sd_accuracy": 0.0043895434962263735,
+      "mean_n_iter": 305.85,
+      "capped_fits": 0,
+      "mean_fit_seconds": 98.4020443755202,
+      "mean_predict_seconds": 0.003232700051739812
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.0003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9534218750000001,
+      "sd_accuracy": 0.00512134316745282,
+      "mean_n_iter": 646.1,
+      "capped_fits": 0,
+      "mean_fit_seconds": 114.44580339344684,
+      "mean_predict_seconds": 0.002551843668334186
+    },
+    {
+      "config": {
+        "alpha": 1e-05,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9508749999999999,
+      "sd_accuracy": 0.005985007309937056,
+      "mean_n_iter": 109.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 46.16769983849954,
+      "mean_predict_seconds": 0.00673663045745343
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          160
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9503906250000002,
+      "sd_accuracy": 0.004582570086967962,
+      "mean_n_iter": 163.35,
+      "capped_fits": 0,
+      "mean_fit_seconds": 44.44965630366933,
+      "mean_predict_seconds": 0.004768960340879857
+    },
+    {
+      "config": {
+        "alpha": 0.0001,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.001,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.94921875,
+      "sd_accuracy": 0.006435168203134358,
+      "mean_n_iter": 265.25,
+      "capped_fits": 0,
+      "mean_fit_seconds": 94.07587867330294,
+      "mean_predict_seconds": 0.00407127570360899
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.01,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9471562500000001,
+      "sd_accuracy": 0.006534558309681806,
+      "mean_n_iter": 62.05,
+      "capped_fits": 0,
+      "mean_fit_seconds": 25.541499571502207,
+      "mean_predict_seconds": 0.006495398143306375
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          41,
+          41,
+          41,
+          41
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.94203125,
+      "sd_accuracy": 0.0063814305802068995,
+      "mean_n_iter": 103.6,
+      "capped_fits": 0,
+      "mean_fit_seconds": 40.666891367686915,
+      "mean_predict_seconds": 0.0036322524072602393
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          32,
+          32
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.935734375,
+      "sd_accuracy": 0.005092962887199828,
+      "mean_n_iter": 202.05,
+      "capped_fits": 0,
+      "mean_fit_seconds": 69.6681944378186,
+      "mean_predict_seconds": 0.005264504021033645
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          58
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9356718749999999,
+      "sd_accuracy": 0.004877482288065712,
+      "mean_n_iter": 223.2,
+      "capped_fits": 0,
+      "mean_fit_seconds": 60.8038689305773,
+      "mean_predict_seconds": 0.005219611804932356
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          22,
+          22,
+          22,
+          22
+        ],
+        "lr": 0.003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.9138281249999999,
+      "sd_accuracy": 0.008622112288325877,
+      "mean_n_iter": 169.65,
+      "capped_fits": 0,
+      "mean_fit_seconds": 54.629953641304745,
+      "mean_predict_seconds": 0.005316994106397033
+    },
+    {
+      "config": {
+        "alpha": 1.0,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.001,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.8988906249999999,
+      "sd_accuracy": 0.005102239051516094,
+      "mean_n_iter": 287.0,
+      "capped_fits": 0,
+      "mean_fit_seconds": 96.27244597803801,
+      "mean_predict_seconds": 0.003522914228960872
+    },
+    {
+      "config": {
+        "alpha": 1.0,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.0003,
+        "max_iter": 1000
+      },
+      "n": 20,
+      "mean_accuracy": 0.8969218750000001,
+      "sd_accuracy": 0.005752640805191369,
+      "mean_n_iter": 567.1,
+      "capped_fits": 0,
+      "mean_fit_seconds": 111.61649597117211,
+      "mean_predict_seconds": 0.0026008197572082283
+    }
+  ],
+  "matched_capacity_new_best": [
+    {
+      "layers": [
+        58
+      ],
+      "parameter_count": 2520,
+      "n_splits": 20,
+      "mean_accuracy": 0.9356718749999999,
+      "sd_accuracy": 0.004877482288065712,
+      "capped_fits": 0,
+      "mean_fit_seconds_wall": 60.8038689305773
+    },
+    {
+      "layers": [
+        32,
+        32
+      ],
+      "parameter_count": 2458,
+      "n_splits": 20,
+      "mean_accuracy": 0.935734375,
+      "sd_accuracy": 0.005092962887199828,
+      "capped_fits": 0,
+      "mean_fit_seconds_wall": 69.6681944378186
+    },
+    {
+      "layers": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "parameter_count": 2490,
+      "n_splits": 20,
+      "mean_accuracy": 0.9138281249999999,
+      "sd_accuracy": 0.008622112288325877,
+      "capped_fits": 0,
+      "mean_fit_seconds_wall": 54.629953641304745
+    },
+    {
+      "layers": [
+        160
+      ],
+      "parameter_count": 6906,
+      "n_splits": 20,
+      "mean_accuracy": 0.9503906250000002,
+      "sd_accuracy": 0.004582570086967962,
+      "capped_fits": 0,
+      "mean_fit_seconds_wall": 44.44965630366933
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "parameter_count": 6938,
+      "n_splits": 20,
+      "mean_accuracy": 0.9548750000000001,
+      "sd_accuracy": 0.00398186679308772,
+      "capped_fits": 0,
+      "mean_fit_seconds_wall": 64.00475648983847
+    },
+    {
+      "layers": [
+        41,
+        41,
+        41,
+        41
+      ],
+      "parameter_count": 6955,
+      "n_splits": 20,
+      "mean_accuracy": 0.94203125,
+      "sd_accuracy": 0.0063814305802068995,
+      "capped_fits": 0,
+      "mean_fit_seconds_wall": 40.666891367686915
+    }
+  ],
+  "paired_150_vs_1000": [
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.01
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9471562500000001,
+      "mean_1000_accuracy": 0.9471562500000001,
+      "mean_paired_delta": 0.0,
+      "sd_paired_delta": 0.0
+    },
+    {
+      "config": {
+        "alpha": 1e-05,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.003
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9508749999999999,
+      "mean_1000_accuracy": 0.9508749999999999,
+      "mean_paired_delta": 0.0,
+      "sd_paired_delta": 0.0
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          32,
+          32
+        ],
+        "lr": 0.003
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9341875,
+      "mean_1000_accuracy": 0.935734375,
+      "mean_paired_delta": 0.0015468749999999864,
+      "sd_paired_delta": 0.004285353872494067
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          58
+        ],
+        "lr": 0.003
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.93284375,
+      "mean_1000_accuracy": 0.9356718749999999,
+      "mean_paired_delta": 0.0028281250000000034,
+      "sd_paired_delta": 0.0028846288271448
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.003
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9556718750000002,
+      "mean_1000_accuracy": 0.9548750000000001,
+      "mean_paired_delta": -0.0007968749999999969,
+      "sd_paired_delta": 0.002317506582486514
+    },
+    {
+      "config": {
+        "alpha": 0.0001,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.001
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9483750000000001,
+      "mean_1000_accuracy": 0.94921875,
+      "mean_paired_delta": 0.0008437499999999987,
+      "sd_paired_delta": 0.004173089895546934
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          160
+        ],
+        "lr": 0.003
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9505000000000001,
+      "mean_1000_accuracy": 0.9503906250000002,
+      "mean_paired_delta": -0.00010937499999998934,
+      "sd_paired_delta": 0.004053348751584743
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          22,
+          22,
+          22,
+          22
+        ],
+        "lr": 0.003
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9121406249999998,
+      "mean_1000_accuracy": 0.9138281249999999,
+      "mean_paired_delta": 0.0016874999999999974,
+      "sd_paired_delta": 0.0053768356718524625
+    },
+    {
+      "config": {
+        "alpha": 1.0,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.001
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.8948749999999999,
+      "mean_1000_accuracy": 0.8988906249999999,
+      "mean_paired_delta": 0.004015625000000011,
+      "sd_paired_delta": 0.0028878342680750415
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          41,
+          41,
+          41,
+          41
+        ],
+        "lr": 0.003
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.94209375,
+      "mean_1000_accuracy": 0.94203125,
+      "mean_paired_delta": -6.250000000000422e-05,
+      "sd_paired_delta": 0.00027950849718749255
+    },
+    {
+      "config": {
+        "alpha": 0.1,
+        "layers": [
+          64,
+          64
+        ],
+        "lr": 0.001
+      },
+      "n_paired_splits": 20,
+      "mean_150_accuracy": 0.9502656249999999,
+      "mean_1000_accuracy": 0.9548125000000001,
+      "mean_paired_delta": 0.004546875000000006,
+      "sd_paired_delta": 0.0028631675129543056
+    }
+  ],
+  "n_records": 326,
+  "wall_seconds": 2641.5614134077914,
+  "notes": [
+    "This is an MLP-only validation sensitivity analysis; all non-MLP settings and prior outputs remain unchanged.",
+    "The 1,000 epoch value is a high ceiling, not an unlimited run; default Adam training-loss convergence remains enabled.",
+    "Repeated stratified splits overlap, so means and split standard deviations are descriptive.",
+    "No held-out test rows were parsed or scored in this run."
+  ]
+}

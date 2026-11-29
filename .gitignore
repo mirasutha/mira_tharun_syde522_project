@@ -1,0 +1,9 @@
+.venv522/
+.venv/
+data/letter-recognition.csv
+__pycache__/
+.pytest_cache/
+build/
+paper.aux
+paper.log
+paper.out

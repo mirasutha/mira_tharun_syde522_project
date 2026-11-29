@@ -1,0 +1,241 @@
+id,family,split,feature,importance_mean,importance_sd
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-box",mlp_repeat,0,x-box,0.06239583333333343,0.0012629537138523115
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-box",mlp_repeat,0,y-box,0.06822916666666674,0.009144741772370263
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=width",mlp_repeat,0,width,0.08083333333333338,0.001883660554169299
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=high",mlp_repeat,0,high,0.12093750000000003,0.0035493177161251394
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=onpix",mlp_repeat,0,onpix,0.1411458333333334,0.004389855730355325
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-bar",mlp_repeat,0,x-bar,0.10583333333333338,0.002657781421286083
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-bar",mlp_repeat,0,y-bar,0.1876041666666667,0.0114834006105915
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2bar",mlp_repeat,0,x2bar,0.23802083333333338,0.007403898184965329
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=y2bar",mlp_repeat,0,y2bar,0.25343750000000004,0.008402706037342968
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=xybar",mlp_repeat,0,xybar,0.15062500000000004,0.003124999999999989
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2ybr",mlp_repeat,0,x2ybr,0.1741666666666667,0.006682922888477253
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=xy2br",mlp_repeat,0,xy2br,0.2086458333333334,0.004553644373832163
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-ege",mlp_repeat,0,x-ege,0.2642708333333334,0.002886751345948131
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=xegvy",mlp_repeat,0,xegvy,0.10041666666666675,0.0041965077246841065
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-ege",mlp_repeat,0,y-ege,0.3367708333333334,0.003553900439423315
+"mlp_repeat|split=0|alpha=0.1,layers=[64, 64],lr=0.003|feature=yegvx",mlp_repeat,0,yegvx,0.1272916666666667,0.00830529136053237
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=x-box",poly_ridge,0,x-box,0.11416666666666668,0.0016036254498271712
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=y-box",poly_ridge,0,y-box,0.11031250000000004,0.006027281725620572
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=width",poly_ridge,0,width,0.18000000000000005,0.0025579227412101404
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=high",poly_ridge,0,high,0.12177083333333334,0.0018042195912175419
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=onpix",poly_ridge,0,onpix,0.21125000000000005,0.0036039258108346
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=x-bar",poly_ridge,0,x-bar,0.13802083333333337,0.0030830517889476527
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=y-bar",poly_ridge,0,y-bar,0.19458333333333336,0.007324331596352905
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=x2bar",poly_ridge,0,x2bar,0.20583333333333334,0.006205571253586079
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=y2bar",poly_ridge,0,y2bar,0.20187500000000003,0.008710849915478984
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=xybar",poly_ridge,0,xybar,0.1666666666666667,0.004553644373832208
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=x2ybr",poly_ridge,0,x2ybr,0.2136458333333334,0.0037019490924826474
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=xy2br",poly_ridge,0,xy2br,0.20093750000000002,0.005787580992953753
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=x-ege",poly_ridge,0,x-ege,0.2204166666666667,0.0036621657981764323
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=xegvy",poly_ridge,0,xegvy,0.10052083333333339,0.004742730182430101
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=y-ege",poly_ridge,0,y-ege,0.294375,0.005421672366530459
+"poly_ridge|split=0|alpha=1.0,degree=3|feature=yegvx",poly_ridge,0,yegvx,0.12062500000000005,0.0026700011704117563
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=x-box",rbf_repeat,0,x-box,0.052500000000000026,0.004296164714021093
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=y-box",rbf_repeat,0,y-box,0.050624999999999996,0.004374999999999962
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=width",rbf_repeat,0,width,0.06291666666666662,0.00018042195912178625
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=high",rbf_repeat,0,high,0.06906250000000003,0.003171528614091306
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=onpix",rbf_repeat,0,onpix,0.09739583333333335,0.0037019490924826816
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=x-bar",rbf_repeat,0,x-bar,0.09729166666666667,0.0017769502197116495
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=y-bar",rbf_repeat,0,y-bar,0.11739583333333332,0.009684139201980422
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=x2bar",rbf_repeat,0,x2bar,0.19749999999999998,0.010312500000000002
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=y2bar",rbf_repeat,0,y2bar,0.20843750000000003,0.012378313950211495
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=xybar",rbf_repeat,0,xybar,0.13197916666666665,0.006094417698462516
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=x2ybr",rbf_repeat,0,x2ybr,0.15677083333333333,0.003484526809099526
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=xy2br",rbf_repeat,0,xy2br,0.19010416666666666,0.005315562842572112
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=x-ege",rbf_repeat,0,x-ege,0.22250000000000003,0.0010825317547305253
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=xegvy",rbf_repeat,0,xegvy,0.11531249999999997,0.003915613776919272
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=y-ege",rbf_repeat,0,y-ege,0.2598958333333333,0.0061263816468885976
+"rbf_repeat|split=0|C=10,gamma=0.1|feature=yegvx",rbf_repeat,0,yegvx,0.1365625,0.004296164714021093
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-box",mlp_repeat,1,x-box,0.07593749999999995,0.0005412658773652946
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-box",mlp_repeat,1,y-box,0.08218749999999997,0.0025579227412101404
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=width",mlp_repeat,1,width,0.10000000000000002,0.008964992679863145
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=high",mlp_repeat,1,high,0.1264583333333333,0.0058657950938754725
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=onpix",mlp_repeat,1,onpix,0.18333333333333332,0.004532147899543132
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-bar",mlp_repeat,1,x-bar,0.12135416666666665,0.0026020824993326724
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-bar",mlp_repeat,1,y-bar,0.1823958333333333,0.002602082499332673
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2bar",mlp_repeat,1,x2bar,0.2640624999999999,0.007577722283113846
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=y2bar",mlp_repeat,1,y2bar,0.2501041666666666,0.0050807284992738086
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=xybar",mlp_repeat,1,xybar,0.15645833333333328,0.006110420573359345
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2ybr",mlp_repeat,1,x2ybr,0.171875,0.005837981778834153
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=xy2br",mlp_repeat,1,xy2br,0.22177083333333333,0.009272003671447362
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-ege",mlp_repeat,1,x-ege,0.28520833333333334,0.009967394761588115
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=xegvy",mlp_repeat,1,xegvy,0.10374999999999997,0.0030777680630612396
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-ege",mlp_repeat,1,y-ege,0.3630208333333333,0.004389855730355325
+"mlp_repeat|split=1|alpha=0.1,layers=[64, 64],lr=0.003|feature=yegvx",mlp_repeat,1,yegvx,0.12437499999999997,0.004408354993645601
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=x-box",poly_ridge,1,x-box,0.11947916666666669,0.003252603124165834
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=y-box",poly_ridge,1,y-box,0.12458333333333338,0.005601804024895322
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=width",poly_ridge,1,width,0.17406250000000004,0.008196798155377496
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=high",poly_ridge,1,high,0.12593750000000004,0.006273393718714011
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=onpix",poly_ridge,1,onpix,0.22010416666666668,0.0010045469542701298
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=x-bar",poly_ridge,1,x-bar,0.12510416666666666,0.0036219455522320306
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=y-bar",poly_ridge,1,y-bar,0.18791666666666665,0.002506501961565828
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=x2bar",poly_ridge,1,x2bar,0.21864583333333334,0.00362194555223203
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=y2bar",poly_ridge,1,y2bar,0.2047916666666667,0.0063456226710492045
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=xybar",poly_ridge,1,xybar,0.1708333333333333,0.006094417698462539
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=x2ybr",poly_ridge,1,x2ybr,0.21270833333333336,0.010478462534328875
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=xy2br",poly_ridge,1,xy2br,0.18989583333333335,0.00853721937069282
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=x-ege",poly_ridge,1,x-ege,0.216875,0.003124999999999989
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=xegvy",poly_ridge,1,xegvy,0.10375000000000001,0.0035493177161251394
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=y-ege",poly_ridge,1,y-ege,0.2965625,0.0057875809929537735
+"poly_ridge|split=1|alpha=1.0,degree=3|feature=yegvx",poly_ridge,1,yegvx,0.12083333333333339,0.006314768569261512
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=x-box",rbf_repeat,1,x-box,0.048541666666666705,0.0020090939085402196
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=y-box",rbf_repeat,1,y-box,0.05760416666666668,0.006094417698462516
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=width",rbf_repeat,1,width,0.05906250000000002,0.0039031237489990226
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=high",rbf_repeat,1,high,0.07135416666666668,0.004265749006134004
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=onpix",rbf_repeat,1,onpix,0.1088541666666667,0.007107800878846676
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=x-bar",rbf_repeat,1,x-bar,0.0954166666666667,0.0032526031241658345
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=y-bar",rbf_repeat,1,y-bar,0.11000000000000006,0.00472898310950672
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=x2bar",rbf_repeat,1,x2bar,0.21270833333333336,0.0023034733736975017
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=y2bar",rbf_repeat,1,y2bar,0.2076041666666667,0.005241560677253754
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=xybar",rbf_repeat,1,xybar,0.13250000000000003,0.001653594569415397
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=x2ybr",rbf_repeat,1,x2ybr,0.14885416666666673,0.009714344526695234
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=xy2br",rbf_repeat,1,xy2br,0.1880208333333334,0.003161248105311132
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=x-ege",rbf_repeat,1,x-ege,0.22677083333333337,0.005460559342533869
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=xegvy",rbf_repeat,1,xegvy,0.11968750000000006,0.004718646522044228
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=y-ege",rbf_repeat,1,y-ege,0.2671875,0.0030777680630612566
+"rbf_repeat|split=1|C=10,gamma=0.1|feature=yegvx",rbf_repeat,1,yegvx,0.12833333333333333,0.0020807275370247967
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=x-box",poly_ridge,2,x-box,0.12468749999999995,0.0062733937187139915
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=y-box",poly_ridge,2,y-box,0.11999999999999995,0.0024803918541230216
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=width",poly_ridge,2,width,0.18135416666666662,0.001572882174014706
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=high",poly_ridge,2,high,0.12218749999999996,0.001653594569415397
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=onpix",poly_ridge,2,onpix,0.22687499999999994,0.0012499999999999734
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=x-bar",poly_ridge,2,x-bar,0.13468749999999996,0.002440703023720827
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=y-bar",poly_ridge,2,y-bar,0.1820833333333333,0.012039702117715892
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=x2bar",poly_ridge,2,x2bar,0.2205208333333333,0.0020807275370247798
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=y2bar",poly_ridge,2,y2bar,0.20249999999999999,0.008425917976695507
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=xybar",poly_ridge,2,xybar,0.1684375,0.0035493177161251784
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=x2ybr",poly_ridge,2,x2ybr,0.21624999999999994,0.004098399077688773
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=xy2br",poly_ridge,2,xy2br,0.1967708333333333,0.007410490171596841
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=x-ege",poly_ridge,2,x-ege,0.21687499999999993,0.005029211543572199
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=xegvy",poly_ridge,2,xegvy,0.10416666666666663,0.003728235451702763
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=y-ege",poly_ridge,2,y-ege,0.29062499999999997,0.0021874999999999534
+"poly_ridge|split=2|alpha=1.0,degree=3|feature=yegvx",poly_ridge,2,yegvx,0.11916666666666664,0.0026020824993326724
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-box",mlp_repeat,2,x-box,0.0727083333333333,0.004983697380794012
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-box",mlp_repeat,2,y-box,0.07729166666666665,0.0010045469542700664
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=width",mlp_repeat,2,width,0.09999999999999998,0.007887143415077449
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=high",mlp_repeat,2,high,0.13124999999999998,0.00676762744615866
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=onpix",mlp_repeat,2,onpix,0.1586458333333333,0.002009093908540196
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-bar",mlp_repeat,2,x-bar,0.1377083333333333,0.002835553664336703
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-bar",mlp_repeat,2,y-bar,0.1695833333333333,0.006912775009598795
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2bar",mlp_repeat,2,x2bar,0.26677083333333335,0.003882217740330043
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=y2bar",mlp_repeat,2,y2bar,0.25333333333333335,0.011752382293957834
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=xybar",mlp_repeat,2,xybar,0.16322916666666665,0.001262953713852284
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2ybr",mlp_repeat,2,x2ybr,0.18229166666666663,0.003002819855291539
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=xy2br",mlp_repeat,2,xy2br,0.21427083333333333,0.008305291360532336
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-ege",mlp_repeat,2,x-ege,0.2676041666666667,0.004553644373832164
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=xegvy",mlp_repeat,2,xegvy,0.11312499999999999,0.007849910429425304
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-ege",mlp_repeat,2,y-ege,0.34885416666666663,0.010469138674376889
+"mlp_repeat|split=2|alpha=0.1,layers=[64, 64],lr=0.003|feature=yegvx",mlp_repeat,2,yegvx,0.11499999999999999,0.0042042575147104985
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=x-box",rbf_repeat,2,x-box,0.0582291666666667,0.0037019490924826474
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=y-box",rbf_repeat,2,y-box,0.06062500000000004,0.0016535945694153339
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=width",rbf_repeat,2,width,0.06708333333333338,0.005361295513524071
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=high",rbf_repeat,2,high,0.06427083333333339,0.0033414614442386728
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=onpix",rbf_repeat,2,onpix,0.11437500000000005,0.0019515618744994666
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=x-bar",rbf_repeat,2,x-bar,0.10177083333333341,0.002217062151436704
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=y-bar",rbf_repeat,2,y-bar,0.10145833333333339,0.0031612481053111315
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=x2bar",rbf_repeat,2,x2bar,0.20666666666666675,0.002345485468582832
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=y2bar",rbf_repeat,2,y2bar,0.20114583333333336,0.011359421566846311
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=xybar",rbf_repeat,2,xybar,0.13562500000000002,0.0019008632907181714
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=x2ybr",rbf_repeat,2,x2ybr,0.15260416666666668,0.005940240595576339
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=xy2br",rbf_repeat,2,xy2br,0.1830208333333334,0.009176722703848745
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=x-ege",rbf_repeat,2,x-ege,0.2161458333333334,0.0026942744075786314
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=xegvy",rbf_repeat,2,xegvy,0.12260416666666674,0.006482649117709001
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=y-ege",rbf_repeat,2,y-ege,0.26572916666666674,0.0045213613362939005
+"rbf_repeat|split=2|C=10,gamma=0.1|feature=yegvx",rbf_repeat,2,yegvx,0.1289583333333334,0.002366211810750103
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-box",mlp_repeat,3,x-box,0.0659375000000001,0.0025579227412101404
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-box",mlp_repeat,3,y-box,0.0773958333333334,0.005765039209175753
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=width",mlp_repeat,3,width,0.09093750000000005,0.003903123748998978
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=high",mlp_repeat,3,high,0.1197916666666667,0.00590726953281576
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=onpix",mlp_repeat,3,onpix,0.17447916666666666,0.006733873482872497
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-bar",mlp_repeat,3,x-bar,0.1279166666666667,0.0031457643480295224
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-bar",mlp_repeat,3,y-bar,0.1798958333333334,0.0051759409370020475
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2bar",mlp_repeat,3,x2bar,0.25729166666666675,0.006482649117709011
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=y2bar",mlp_repeat,3,y2bar,0.26041666666666674,0.013514797060382852
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=xybar",mlp_repeat,3,xybar,0.1519791666666667,0.004553644373832121
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2ybr",mlp_repeat,3,x2ybr,0.18687500000000004,0.0022534695471650066
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=xy2br",mlp_repeat,3,xy2br,0.20687500000000003,0.0036039258108346
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-ege",mlp_repeat,3,x-ege,0.27447916666666666,0.00508072849927384
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=xegvy",mlp_repeat,3,xegvy,0.10187500000000005,0.004098399077688773
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-ege",mlp_repeat,3,y-ege,0.3463541666666667,0.008234439239154828
+"mlp_repeat|split=3|alpha=0.1,layers=[64, 64],lr=0.003|feature=yegvx",mlp_repeat,3,yegvx,0.11916666666666668,0.009272003671447362
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=x-box",poly_ridge,3,x-box,0.125625,0.0016535945694153339
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=y-box",poly_ridge,3,y-box,0.11166666666666665,0.006452450277478552
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=width",poly_ridge,3,width,0.18583333333333332,0.004078494156344132
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=high",poly_ridge,3,high,0.12302083333333329,0.003428017223313414
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=onpix",poly_ridge,3,onpix,0.22739583333333332,0.00815100006645404
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=x-bar",poly_ridge,3,x-bar,0.13645833333333332,0.004606946747395003
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=y-bar",poly_ridge,3,y-bar,0.19374999999999998,0.0022534695471649454
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=x2bar",poly_ridge,3,x2bar,0.2261458333333333,0.00839301544936819
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=y2bar",poly_ridge,3,y2bar,0.20166666666666666,0.005671107328673422
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=xybar",poly_ridge,3,xybar,0.15968749999999998,0.0012499999999999734
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=x2ybr",poly_ridge,3,x2ybr,0.2080208333333333,0.005269433279142375
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=xy2br",poly_ridge,3,xy2br,0.19406249999999994,0.0056854391870813205
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=x-ege",poly_ridge,3,x-ege,0.21854166666666663,0.003882217740330077
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=xegvy",poly_ridge,3,xegvy,0.10666666666666665,0.004488846130503164
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=y-ege",poly_ridge,3,y-ege,0.2965625,0.0027775607554110936
+"poly_ridge|split=3|alpha=1.0,degree=3|feature=yegvx",poly_ridge,3,yegvx,0.11520833333333332,0.002506501961565828
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=x-box",rbf_repeat,3,x-box,0.0511458333333333,0.0023662118107500634
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=y-box",rbf_repeat,3,y-box,0.054270833333333345,0.0014433756729740337
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=width",rbf_repeat,3,width,0.06885416666666666,0.0007864410870073824
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=high",rbf_repeat,3,high,0.0648958333333333,0.00295363476640788
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=onpix",rbf_repeat,3,onpix,0.11354166666666665,0.002525907427704609
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=x-bar",rbf_repeat,3,x-bar,0.09666666666666664,0.003130204000274281
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=y-bar",rbf_repeat,3,y-bar,0.12260416666666667,0.004553644373832164
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=x2bar",rbf_repeat,3,x2bar,0.21739583333333332,0.005013003923131656
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=y2bar",rbf_repeat,3,y2bar,0.20208333333333328,0.009844163351109785
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=xybar",rbf_repeat,3,xybar,0.12520833333333328,0.004242794136336723
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=x2ybr",rbf_repeat,3,x2ybr,0.15041666666666664,0.0077455464354255175
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=xy2br",rbf_repeat,3,xy2br,0.18697916666666667,0.004378718657704954
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=x-ege",rbf_repeat,3,x-ege,0.22010416666666666,0.002033252218327395
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=xegvy",rbf_repeat,3,xegvy,0.12187499999999996,0.005633673867912456
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=y-ege",rbf_repeat,3,y-ege,0.26718749999999997,0.00555512151082225
+"rbf_repeat|split=3|C=10,gamma=0.1|feature=yegvx",rbf_repeat,3,yegvx,0.1261458333333333,0.0006505206248331615
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-box",mlp_repeat,4,x-box,0.07875000000000003,0.004086467759569409
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-box",mlp_repeat,4,y-box,0.06968750000000001,0.0014320549046737058
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=width",mlp_repeat,4,width,0.08593750000000004,0.0016535945694153757
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=high",mlp_repeat,4,high,0.11375000000000006,0.0027775607554110936
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=onpix",mlp_repeat,4,onpix,0.18260416666666668,0.004804105232333393
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-bar",mlp_repeat,4,x-bar,0.12645833333333337,0.008210685999557732
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-bar",mlp_repeat,4,y-bar,0.16687500000000002,0.007887143415077484
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2bar",mlp_repeat,4,x2bar,0.2677083333333334,0.006884463184107649
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=y2bar",mlp_repeat,4,y2bar,0.2651041666666667,0.002620780338626927
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=xybar",mlp_repeat,4,xybar,0.1547916666666667,0.0004773516348912595
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=x2ybr",mlp_repeat,4,x2ybr,0.1653125,0.005330850659134965
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=xy2br",mlp_repeat,4,xy2br,0.2351041666666667,0.0052508679838036
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=x-ege",mlp_repeat,4,x-ege,0.2827083333333334,0.00109746393258883
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=xegvy",mlp_repeat,4,xegvy,0.08729166666666673,0.007223641019827427
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=y-ege",mlp_repeat,4,y-ege,0.34,0.00420425751471056
+"mlp_repeat|split=4|alpha=0.1,layers=[64, 64],lr=0.003|feature=yegvx",mlp_repeat,4,yegvx,0.1277083333333334,0.00562789277468335
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=x-box",poly_ridge,4,x-box,0.1264583333333333,0.005232236814530968
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=y-box",poly_ridge,4,y-box,0.11562499999999998,0.0030777680630612566
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=width",poly_ridge,4,width,0.17541666666666664,0.008906706859627378
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=high",poly_ridge,4,high,0.11104166666666666,0.003145764348029471
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=onpix",poly_ridge,4,onpix,0.22666666666666666,0.002602082499332655
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=x-bar",poly_ridge,4,x-bar,0.13822916666666665,0.006624213789826905
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=y-bar",poly_ridge,4,y-bar,0.18697916666666667,0.00478373437633544
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=x2bar",poly_ridge,4,x2bar,0.213125,0.002187500000000009
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=y2bar",poly_ridge,4,y2bar,0.20447916666666663,0.0025259074277046182
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=xybar",poly_ridge,4,xybar,0.16374999999999998,0.009483744315933424
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=x2ybr",poly_ridge,4,x2ybr,0.206875,0.004881406047441683
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=xy2br",poly_ridge,4,xy2br,0.19260416666666666,0.0025259074277046182
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=x-ege",poly_ridge,4,x-ege,0.21729166666666666,0.007330995129130398
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=xegvy",poly_ridge,4,xegvy,0.09874999999999996,0.0019008632907181714
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=y-ege",poly_ridge,4,y-ege,0.2873958333333333,0.010469138674376863
+"poly_ridge|split=4|alpha=1.0,degree=3|feature=yegvx",poly_ridge,4,yegvx,0.11468749999999998,0.0049113230142193145
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=x-box",rbf_repeat,4,x-box,0.05416666666666673,0.0017211157960269204
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=y-box",rbf_repeat,4,y-box,0.053229166666666695,0.0043787186577049
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=width",rbf_repeat,4,width,0.0679166666666667,0.0010974639325888299
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=high",rbf_repeat,4,high,0.0582291666666667,0.003956962481921338
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=onpix",rbf_repeat,4,onpix,0.12291666666666672,0.007324331596352927
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=x-bar",rbf_repeat,4,x-bar,0.10937500000000007,0.00555512151082225
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=y-bar",rbf_repeat,4,y-bar,0.11447916666666673,0.001572882174014706
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=x2bar",rbf_repeat,4,x2bar,0.20708333333333337,0.005315562842572105
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=y2bar",rbf_repeat,4,y2bar,0.20781250000000007,0.004506939094329998
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=xybar",rbf_repeat,4,xybar,0.13250000000000003,0.007661031670082071
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=x2ybr",rbf_repeat,4,x2ybr,0.14822916666666672,0.004844589980930622
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=xy2br",rbf_repeat,4,xy2br,0.1879166666666667,0.004389855730355273
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=x-ege",rbf_repeat,4,x-ege,0.22072916666666673,0.006110420573359345
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=xegvy",rbf_repeat,4,xegvy,0.11500000000000006,0.0033071891388307306
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=y-ege",rbf_repeat,4,y-ege,0.26864583333333336,0.007713961908989013
+"rbf_repeat|split=4|C=10,gamma=0.1|feature=yegvx",rbf_repeat,4,yegvx,0.12802083333333336,0.009567468752670888

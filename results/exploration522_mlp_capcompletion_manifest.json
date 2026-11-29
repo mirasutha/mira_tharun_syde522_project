@@ -1,0 +1,29 @@
+{
+  "purpose": "complete original MLP fits under high epoch ceiling",
+  "training_pool_sha256": "c963fd35c8de5bf3576aa2363c11f7ade54f986697cf3ed3ff9cdcc6ccf24908",
+  "max_iter": 1000,
+  "phase_c_split": "same seed-0 12k/4k split as original Phase C",
+  "phase_e_sizes": [
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000,
+    12000
+  ],
+  "phase_e_seeds": [
+    0,
+    1,
+    2
+  ],
+  "phase_f_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_test": "simple MLP only; after validation is complete; original artifacts untouched",
+  "test_rows_read": "only after all validation reruns are locked"
+}

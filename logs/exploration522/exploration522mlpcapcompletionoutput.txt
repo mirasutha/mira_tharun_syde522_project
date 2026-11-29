@@ -1,0 +1,55 @@
+Phase C mlp_capcomplete_architecture: [16] lr=0.001 alpha=0.0001 val=0.8562 n_iter=780
+Phase C mlp_capcomplete_architecture: [32] lr=0.001 alpha=0.0001 val=0.9083 n_iter=833
+Phase C mlp_capcomplete_architecture: [64] lr=0.001 alpha=0.0001 val=0.9345 n_iter=781
+Phase C mlp_capcomplete_architecture: [128] lr=0.001 alpha=0.0001 val=0.9490 n_iter=390
+Phase C mlp_capcomplete_architecture: [16, 16] lr=0.001 alpha=0.0001 val=0.8690 n_iter=698
+Phase C mlp_capcomplete_architecture: [32, 32] lr=0.001 alpha=0.0001 val=0.9187 n_iter=562
+Phase C mlp_capcomplete_architecture: [16, 16, 16] lr=0.001 alpha=0.0001 val=0.8750 n_iter=643
+Phase C mlp_capcomplete_architecture: [32, 32, 32] lr=0.001 alpha=0.0001 val=0.9263 n_iter=359
+Phase C mlp_capcomplete_architecture: [64, 64, 64] lr=0.001 alpha=0.0001 val=0.9290 n_iter=158
+Phase C mlp_capcomplete_architecture: [16, 16, 16, 16] lr=0.001 alpha=0.0001 val=0.8730 n_iter=602
+Phase C mlp_capcomplete_architecture: [32, 32, 32, 32] lr=0.001 alpha=0.0001 val=0.9267 n_iter=320
+Phase C mlp_capcomplete_lr: [64, 64] lr=0.0001 alpha=0.0001 val=0.9465 n_iter=1000
+Phase C mlp_capcomplete_alpha: [64, 64] lr=0.001 alpha=0 val=0.9465 n_iter=277
+Phase F MLP, simple seed=0 val=0.8520 n_iter=105
+Phase F MLP, simple seed=1 val=0.8580 n_iter=185
+Phase F MLP, simple seed=2 val=0.8545 n_iter=121
+Phase F MLP, simple seed=3 val=0.8445 n_iter=188
+Phase F MLP, simple seed=4 val=0.8650 n_iter=116
+Phase F MLP, medium seed=0 val=0.9477 n_iter=89
+Phase F MLP, medium seed=1 val=0.9363 n_iter=52
+Phase F MLP, medium seed=2 val=0.9467 n_iter=61
+Phase F MLP, medium seed=3 val=0.9423 n_iter=40
+Phase F MLP, medium seed=4 val=0.9480 n_iter=61
+Phase F MLP, deep seed=0 val=0.9465 n_iter=44
+Phase F MLP, deep seed=1 val=0.9457 n_iter=42
+Phase F MLP, deep seed=2 val=0.9400 n_iter=30
+Phase F MLP, deep seed=3 val=0.9437 n_iter=48
+Phase F MLP, deep seed=4 val=0.9385 n_iter=49
+Phase E n=250 seed=0 val=0.6240 n_iter=465
+Phase E n=250 seed=1 val=0.6195 n_iter=491
+Phase E n=250 seed=2 val=0.6162 n_iter=467
+Phase E n=500 seed=0 val=0.7047 n_iter=408
+Phase E n=500 seed=1 val=0.7013 n_iter=434
+Phase E n=500 seed=2 val=0.7100 n_iter=419
+Phase E n=1000 seed=0 val=0.7850 n_iter=388
+Phase E n=1000 seed=1 val=0.7897 n_iter=408
+Phase E n=1000 seed=2 val=0.7910 n_iter=396
+Phase E n=2000 seed=0 val=0.8552 n_iter=357
+Phase E n=2000 seed=1 val=0.8608 n_iter=376
+Phase E n=2000 seed=2 val=0.8605 n_iter=361
+Phase E n=4000 seed=0 val=0.9032 n_iter=349
+Phase E n=4000 seed=1 val=0.9087 n_iter=342
+Phase E n=4000 seed=2 val=0.9055 n_iter=346
+Phase E n=8000 seed=0 val=0.9353 n_iter=303
+Phase E n=8000 seed=1 val=0.9333 n_iter=320
+Phase E n=8000 seed=2 val=0.9310 n_iter=307
+Phase E n=12000 seed=0 val=0.9487 n_iter=277
+Phase E n=12000 seed=1 val=0.9470 n_iter=285
+Phase E n=12000 seed=2 val=0.9430 n_iter=227
+test simple seed=0 acc=0.8455 n_iter=132
+test simple seed=1 acc=0.8540 n_iter=144
+test simple seed=2 acc=0.8510 n_iter=192
+test simple seed=3 acc=0.8448 n_iter=113
+test simple seed=4 acc=0.8470 n_iter=147
+cap completion locked: 54 checkpoint records; 5.6 min

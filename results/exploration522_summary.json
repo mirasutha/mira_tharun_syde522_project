@@ -1,0 +1,363 @@
+{
+  "status": "locked",
+  "created_utc": "2026-11-28T08:51:13Z",
+  "data_rows_used_for_validation": 16000,
+  "test_rows_read": false,
+  "split_seed": 522,
+  "n_splits": 20,
+  "workers": 10,
+  "thread_limit_per_fit": 1,
+  "selected_rbf_configs": [
+    {
+      "C": 10,
+      "gamma": 0.1
+    },
+    {
+      "C": 3,
+      "gamma": 0.3
+    },
+    {
+      "C": 30,
+      "gamma": 0.1
+    },
+    {
+      "C": 100,
+      "gamma": 0.03
+    },
+    {
+      "C": 10,
+      "gamma": 0.3
+    }
+  ],
+  "selected_mlp_lr_alpha_configs": [
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.003,
+      "alpha": 0.1
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.001,
+      "alpha": 0.0001
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.001,
+      "alpha": 0.1
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.01,
+      "alpha": 0.1
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.003,
+      "alpha": 1e-05
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.001,
+      "alpha": 1.0
+    }
+  ],
+  "selected_mlp_lr_alpha": {
+    "layers": [
+      64,
+      64
+    ],
+    "lr": 0.003,
+    "alpha": 0.1
+  },
+  "repeated_metrics": {
+    "rbf_repeat:{\"C\": 10, \"gamma\": 0.3}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.970515625,
+      "sd_accuracy": 0.002516955250605909,
+      "mean_fit_seconds_wall": 3.217582293483429,
+      "mean_predict_seconds_wall": 1.0943958607967943
+    },
+    "rbf_repeat:{\"C\": 100, \"gamma\": 0.03}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9634687499999999,
+      "sd_accuracy": 0.0029523003408582237,
+      "mean_fit_seconds_wall": 1.0248077957425266,
+      "mean_predict_seconds_wall": 0.7393897261470557
+    },
+    "rbf_repeat:{\"C\": 30, \"gamma\": 0.1}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.971078125,
+      "sd_accuracy": 0.0018542575253709373,
+      "mean_fit_seconds_wall": 1.3742208153242246,
+      "mean_predict_seconds_wall": 0.9207329072523862
+    },
+    "rbf_repeat:{\"C\": 10, \"gamma\": 0.1}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9716093750000001,
+      "sd_accuracy": 0.0023848372275636913,
+      "mean_fit_seconds_wall": 1.377011839277111,
+      "mean_predict_seconds_wall": 0.9241192956455052
+    },
+    "rbf_repeat:{\"C\": 3, \"gamma\": 0.3}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9702343749999999,
+      "sd_accuracy": 0.002631951556680058,
+      "mean_fit_seconds_wall": 3.1852511683711784,
+      "mean_predict_seconds_wall": 1.1399362672818825
+    },
+    "mlp_repeat:{\"alpha\": 0.1, \"layers\": [64, 64], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9556718750000002,
+      "sd_accuracy": 0.004914226251873757,
+      "mean_fit_seconds_wall": 39.99309185203165,
+      "mean_predict_seconds_wall": 0.005262861936353147
+    },
+    "mlp_repeat:{\"alpha\": 0.1, \"layers\": [64, 64], \"lr\": 0.01}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9471562500000001,
+      "sd_accuracy": 0.006534558309681806,
+      "mean_fit_seconds_wall": 15.265368319419213,
+      "mean_predict_seconds_wall": 0.0058705616043880585
+    },
+    "mlp_repeat:{\"alpha\": 0.1, \"layers\": [64, 64], \"lr\": 0.001}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9502656249999999,
+      "sd_accuracy": 0.004184375061416614,
+      "mean_fit_seconds_wall": 42.580468976474364,
+      "mean_predict_seconds_wall": 0.004813019186258316
+    },
+    "mlp_repeat:{\"alpha\": 1e-05, \"layers\": [64, 64], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9508749999999999,
+      "sd_accuracy": 0.005985007309937056,
+      "mean_fit_seconds_wall": 30.31613510581665,
+      "mean_predict_seconds_wall": 0.005933392699807883
+    },
+    "mlp_repeat:{\"alpha\": 0.0001, \"layers\": [64, 64], \"lr\": 0.001}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9483750000000001,
+      "sd_accuracy": 0.004267475680564626,
+      "mean_fit_seconds_wall": 42.62383495855611,
+      "mean_predict_seconds_wall": 0.004801400611177087
+    },
+    "mlp_repeat:{\"alpha\": 1.0, \"layers\": [64, 64], \"lr\": 0.001}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.8948749999999999,
+      "sd_accuracy": 0.005719599268259416,
+      "mean_fit_seconds_wall": 42.01296822614968,
+      "mean_predict_seconds_wall": 0.002905937097966671
+    },
+    "capacity:{\"alpha\": 0.1, \"layers\": [58], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.93284375,
+      "sd_accuracy": 0.005652254877247514,
+      "mean_fit_seconds_wall": 32.31570226300973,
+      "mean_predict_seconds_wall": 0.004054690175689757
+    },
+    "capacity:{\"alpha\": 0.1, \"layers\": [64, 64], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9556718750000002,
+      "sd_accuracy": 0.004914226251873757,
+      "mean_fit_seconds_wall": 29.049225744279102,
+      "mean_predict_seconds_wall": 0.00282958357129246
+    },
+    "capacity:{\"alpha\": 0.1, \"layers\": [41, 41, 41, 41], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.94209375,
+      "sd_accuracy": 0.006491311880830438,
+      "mean_fit_seconds_wall": 18.640223448560572,
+      "mean_predict_seconds_wall": 0.002903729141689837
+    },
+    "capacity:{\"alpha\": 0.1, \"layers\": [160], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9505000000000001,
+      "sd_accuracy": 0.0032164257704542292,
+      "mean_fit_seconds_wall": 35.24413120432291,
+      "mean_predict_seconds_wall": 0.004014394991099834
+    },
+    "capacity:{\"alpha\": 0.1, \"layers\": [32, 32], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9341875,
+      "sd_accuracy": 0.005552715374149457,
+      "mean_fit_seconds_wall": 38.89106425812933,
+      "mean_predict_seconds_wall": 0.0030076894676312805
+    },
+    "capacity:{\"alpha\": 0.1, \"layers\": [22, 22, 22, 22], \"lr\": 0.003}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9121406249999998,
+      "sd_accuracy": 0.007504983952567091,
+      "mean_fit_seconds_wall": 36.62400586917065,
+      "mean_predict_seconds_wall": 0.003827693359926343
+    },
+    "poly_ridge:{\"alpha\": 1.0, \"degree\": 3}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.9310937499999999,
+      "sd_accuracy": 0.004380283463850735,
+      "mean_fit_seconds_wall": 0.40740058266092094,
+      "mean_predict_seconds_wall": 0.027493101079016924
+    },
+    "poly_ridge:{\"alpha\": 1.0, \"degree\": 2}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.7979218750000001,
+      "sd_accuracy": 0.005416716746563364,
+      "mean_fit_seconds_wall": 0.05672823239583522,
+      "mean_predict_seconds_wall": 0.007085398701019585
+    },
+    "poly_ridge:{\"alpha\": 10.0, \"degree\": 1}": {
+      "n_splits": 20,
+      "mean_accuracy": 0.55584375,
+      "sd_accuracy": 0.009195708828321133,
+      "mean_fit_seconds_wall": 0.020500114723108708,
+      "mean_predict_seconds_wall": 0.0021514941239729525
+    }
+  },
+  "matched_capacity": [
+    {
+      "layers": [
+        58
+      ],
+      "parameter_count": 2520,
+      "n_splits": 20,
+      "mean_accuracy": 0.93284375,
+      "sd_accuracy": 0.005652254877247514,
+      "mean_fit_seconds_wall": 32.31570226300973
+    },
+    {
+      "layers": [
+        32,
+        32
+      ],
+      "parameter_count": 2458,
+      "n_splits": 20,
+      "mean_accuracy": 0.9341875,
+      "sd_accuracy": 0.005552715374149457,
+      "mean_fit_seconds_wall": 38.89106425812933
+    },
+    {
+      "layers": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "parameter_count": 2490,
+      "n_splits": 20,
+      "mean_accuracy": 0.9121406249999998,
+      "sd_accuracy": 0.007504983952567091,
+      "mean_fit_seconds_wall": 36.62400586917065
+    },
+    {
+      "layers": [
+        160
+      ],
+      "parameter_count": 6906,
+      "n_splits": 20,
+      "mean_accuracy": 0.9505000000000001,
+      "sd_accuracy": 0.0032164257704542292,
+      "mean_fit_seconds_wall": 35.24413120432291
+    },
+    {
+      "layers": [
+        64,
+        64
+      ],
+      "parameter_count": 6938,
+      "n_splits": 20,
+      "mean_accuracy": 0.9556718750000002,
+      "sd_accuracy": 0.004914226251873757,
+      "mean_fit_seconds_wall": 29.049225744279102
+    },
+    {
+      "layers": [
+        41,
+        41,
+        41,
+        41
+      ],
+      "parameter_count": 6955,
+      "n_splits": 20,
+      "mean_accuracy": 0.94209375,
+      "sd_accuracy": 0.006491311880830438,
+      "mean_fit_seconds_wall": 18.640223448560572
+    }
+  ],
+  "polynomial_complexity": [
+    {
+      "degree": 1,
+      "alpha": 10.0,
+      "feature_count": 16,
+      "n_splits": 20,
+      "mean_accuracy": 0.55584375,
+      "sd_accuracy": 0.009195708828321133,
+      "mean_fit_seconds_wall": 0.020500114723108708
+    },
+    {
+      "degree": 2,
+      "alpha": 1.0,
+      "feature_count": 152,
+      "n_splits": 20,
+      "mean_accuracy": 0.7979218750000001,
+      "sd_accuracy": 0.005416716746563364,
+      "mean_fit_seconds_wall": 0.05672823239583522
+    },
+    {
+      "degree": 3,
+      "alpha": 1.0,
+      "feature_count": 968,
+      "n_splits": 20,
+      "mean_accuracy": 0.9310937499999999,
+      "sd_accuracy": 0.004380283463850735,
+      "mean_fit_seconds_wall": 0.40740058266092094
+    }
+  ],
+  "fit_count": 545,
+  "notes": [
+    "Screening results use the original fixed 12,000/4,000 split and are single-split evidence.",
+    "Repeated validation scores describe split variability for selected settings; their standard deviations are descriptive because splits overlap.",
+    "Timing observed during concurrent screening/repetitions is diagnostic only; use the dedicated serial benchmark CSV for comparisons."
+  ],
+  "repetitions_complete": true,
+  "serial_timing_complete": true,
+  "completed_splits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "expected_splits": 20,
+  "wall_seconds": 1329.1301438268274
+}

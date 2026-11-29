@@ -1,0 +1,61 @@
+kind,config,repeat,fit_seconds_wall,predict_seconds_wall,validation_accuracy,parameter_count,feature_count,support_vector_count,timing_context
+rbf_bench,"{""C"": 10, ""gamma"": 0.1}",0,1.0047303289175034,1.054024983663112,0.9695,,16,5881,serial; preprocessing included
+linear_svm_bench,"{""C"": 1.0}",0,0.8597774966619909,0.54879902722314,0.8515,,16,5494,serial; preprocessing included
+logistic_bench,"{""C"": 10.0, ""penalty"": ""l2""}",0,3.8627627110108733,0.01939176581799984,0.777,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 10.0, ""degree"": 1}",0,0.02139148721471429,0.0011085029691457748,0.5755,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 2}",0,0.1265105358324945,0.028401094023138285,0.804,,152,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 3}",0,0.2804542710073292,0.04193671979010105,0.93775,,968,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [58], ""lr"": 0.003}",0,4.477103631012142,0.010816598776727915,0.9295,2520,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [32, 32], ""lr"": 0.003}",0,3.3626613509841263,0.00243584718555212,0.92875,2458,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [22, 22, 22, 22], ""lr"": 0.003}",0,4.389463364612311,0.005443938076496124,0.91225,2490,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [160], ""lr"": 0.003}",0,4.065335461869836,0.00536276213824749,0.94725,6906,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [64, 64], ""lr"": 0.003}",0,7.258035840000957,0.004340765066444874,0.9475,6938,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [41, 41, 41, 41], ""lr"": 0.003}",0,7.986624567769468,0.003032668959349394,0.93975,6955,16,,serial; preprocessing included
+rbf_bench,"{""C"": 10, ""gamma"": 0.1}",1,1.0320953549817204,1.0540728396736085,0.9695,,16,5881,serial; preprocessing included
+linear_svm_bench,"{""C"": 1.0}",1,0.8594614611938596,0.5491586201824248,0.8515,,16,5494,serial; preprocessing included
+logistic_bench,"{""C"": 10.0, ""penalty"": ""l2""}",1,3.2513064770027995,0.007026899140328169,0.777,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 10.0, ""degree"": 1}",1,0.02268726471811533,0.001106729730963707,0.5755,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 2}",1,0.09453290933743119,0.028234289959073067,0.804,,152,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 3}",1,0.28043010691180825,0.04802455613389611,0.93775,,968,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [58], ""lr"": 0.003}",1,3.3444878989830613,0.009866838809102774,0.93475,2520,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [32, 32], ""lr"": 0.003}",1,3.376074598170817,0.0024576173163950443,0.9355,2458,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [22, 22, 22, 22], ""lr"": 0.003}",1,3.7944517442956567,0.01057133823633194,0.91125,2490,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [160], ""lr"": 0.003}",1,5.8904675571247935,0.011202736757695675,0.94825,6906,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [64, 64], ""lr"": 0.003}",1,4.691166607197374,0.0032493327744305134,0.94925,6938,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [41, 41, 41, 41], ""lr"": 0.003}",1,4.377543041948229,0.003962410148233175,0.94325,6955,16,,serial; preprocessing included
+rbf_bench,"{""C"": 10, ""gamma"": 0.1}",2,1.0254933768883348,1.0333121409639716,0.9695,,16,5881,serial; preprocessing included
+linear_svm_bench,"{""C"": 1.0}",2,0.8555957870557904,0.5506916767917573,0.8515,,16,5494,serial; preprocessing included
+logistic_bench,"{""C"": 10.0, ""penalty"": ""l2""}",2,3.9256038521416485,0.0063641490414738655,0.777,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 10.0, ""degree"": 1}",2,0.02227920200675726,0.007650694344192743,0.5755,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 2}",2,0.10681382101029158,0.013427648227661848,0.804,,152,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 3}",2,0.2965093017555773,0.05010888399556279,0.93775,,968,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [58], ""lr"": 0.003}",2,3.3719464601017535,0.01036615390330553,0.93125,2520,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [32, 32], ""lr"": 0.003}",2,3.3714556000195444,0.010413333773612976,0.936,2458,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [22, 22, 22, 22], ""lr"": 0.003}",2,4.395032471977174,0.0026684212498366833,0.91575,2490,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [160], ""lr"": 0.003}",2,6.236789008136839,0.0033236658200621605,0.9515,6906,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [64, 64], ""lr"": 0.003}",2,5.374684103298932,0.027797528076916933,0.95275,6938,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [41, 41, 41, 41], ""lr"": 0.003}",2,4.735874163918197,0.002822446171194315,0.94725,6955,16,,serial; preprocessing included
+rbf_bench,"{""C"": 10, ""gamma"": 0.1}",3,1.030298539903015,1.0522575727663934,0.9695,,16,5881,serial; preprocessing included
+linear_svm_bench,"{""C"": 1.0}",3,0.856837933883071,0.5488278991542757,0.8515,,16,5494,serial; preprocessing included
+logistic_bench,"{""C"": 10.0, ""penalty"": ""l2""}",3,3.486411416903138,0.015170213300734758,0.777,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 10.0, ""degree"": 1}",3,0.021402448881417513,0.0011117691174149513,0.5755,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 2}",3,0.11321847513318062,0.029222866985946894,0.804,,152,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 3}",3,0.2543392078951001,0.05244679609313607,0.93775,,968,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [58], ""lr"": 0.003}",3,4.459989649243653,0.0024923826567828655,0.93525,2520,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [32, 32], ""lr"": 0.003}",3,3.344893198926002,0.004565353039652109,0.937,2458,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [22, 22, 22, 22], ""lr"": 0.003}",3,4.3820240860804915,0.0026909937150776386,0.9095,2490,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [160], ""lr"": 0.003}",3,5.314675856381655,0.011152369435876608,0.9485,6906,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [64, 64], ""lr"": 0.003}",3,4.484313509892672,0.0031421477906405926,0.94925,6938,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [41, 41, 41, 41], ""lr"": 0.003}",3,3.327200633008033,0.0021742847748100758,0.93875,6955,16,,serial; preprocessing included
+rbf_bench,"{""C"": 10, ""gamma"": 0.1}",4,1.0208780821412802,1.029859310016036,0.9695,,16,5881,serial; preprocessing included
+linear_svm_bench,"{""C"": 1.0}",4,0.8556282771751285,0.5515335998497903,0.8515,,16,5494,serial; preprocessing included
+logistic_bench,"{""C"": 10.0, ""penalty"": ""l2""}",4,3.163945510983467,0.000882991123944521,0.777,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 10.0, ""degree"": 1}",4,0.020403705071657896,0.009011408314108849,0.5755,,16,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 2}",4,0.11735861422494054,0.011272717732936144,0.804,,152,,serial; preprocessing included
+poly_bench,"{""alpha"": 1.0, ""degree"": 3}",4,0.2629878078587353,0.04299252526834607,0.93775,,968,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [58], ""lr"": 0.003}",4,3.251995276659727,0.010292540770024061,0.9325,2520,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [32, 32], ""lr"": 0.003}",4,3.349312923848629,0.002431366126984358,0.934,2458,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [22, 22, 22, 22], ""lr"": 0.003}",4,4.381133513059467,0.004305414855480194,0.90775,2490,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [160], ""lr"": 0.003}",4,5.974156910087913,0.01124536618590355,0.9515,6906,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [64, 64], ""lr"": 0.003}",4,5.119324994273484,0.00313817011192441,0.94575,6938,16,,serial; preprocessing included
+mlp_bench,"{""alpha"": 0.1, ""layers"": [41, 41, 41, 41], ""lr"": 0.003}",4,5.586271234788001,0.0029405811801552773,0.93825,6955,16,,serial; preprocessing included

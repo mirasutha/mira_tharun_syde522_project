@@ -1,0 +1,130 @@
+{
+  "base_protocol": {
+    "protocol": "exploration522-v2",
+    "training_pool_sha256": "6626e97257f8033d5de3cef75cabc1886d083467a1c2f4b0793bf624cf946b11",
+    "training_rows": 16000,
+    "feature_names": [
+      "x-box",
+      "y-box",
+      "width",
+      "high",
+      "onpix",
+      "x-bar",
+      "y-bar",
+      "x2bar",
+      "y2bar",
+      "xybar",
+      "x2ybr",
+      "xy2br",
+      "x-ege",
+      "xegvy",
+      "y-ege",
+      "yegvx"
+    ],
+    "classes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "seed": 522,
+    "repeats": 20,
+    "workers": 10,
+    "screen_C": [
+      0.1,
+      1,
+      3,
+      10,
+      30,
+      100,
+      300
+    ],
+    "screen_gamma": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      0.6,
+      1.0
+    ],
+    "screen_lr": [
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.05
+    ],
+    "screen_alpha": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "capacity_layers": [
+      [
+        58
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        22,
+        22,
+        22,
+        22
+      ],
+      [
+        160
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        41,
+        41,
+        41,
+        41
+      ]
+    ],
+    "poly_alphas": {
+      "1": 10.0,
+      "2": 1.0,
+      "3": 1.0
+    }
+  },
+  "mlp_max_iter": 1000,
+  "solver": "adam",
+  "early_stopping": false,
+  "tol": 0.0001,
+  "n_iter_no_change": 10,
+  "batch_size": 200,
+  "purpose": "validation-only MLP convergence sensitivity"
+}
