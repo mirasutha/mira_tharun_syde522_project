@@ -18,7 +18,7 @@ University of Waterloo, Waterloo, ON, Canada, Fall 2026}}
 \maketitle
 
 \begin{abstract}
-Character recognition from compact descriptors provides a controlled setting for studying the effects of model nonlinearity and complexity. We ask how much these choices improve letter classification and what trade-offs they bring in capacity, tuning, convergence, and computation. Using the UCI Letter Recognition dataset, we compare the project's existing linear and polynomial regression, logistic, perceptron, SVM, and MLP models, with the original fixed test set reserved until settings were locked. The RBF SVM reaches 97.4\% test accuracy, compared with 84.0\% for the linear SVM and 92.9\% for cubic-feature ridge; the medium and deep MLPs reach 95.3\% and 95.1\%. Repeated validation comparisons show that two-layer MLPs outperform four-layer MLPs at similar parameter counts, while polynomial expansion improves validation accuracy as feature count and fit cost rise. A five-split convergence comparison finds a 6.93-point gain for one slow MLP setting when training continues beyond 150 epochs. The results show that nonlinear structure is valuable on these derived features, while greater depth and compute do not guarantee better performance.
+Character recognition from compact descriptors provides a controlled setting for studying the effects of model nonlinearity and complexity. We compare the project's existing regression, logistic, perceptron, SVM, and MLP models on UCI Letter Recognition, reserving its fixed test set until configurations were locked. The RBF SVM reaches 97.4\% test accuracy, versus 84.0\% for the linear SVM and 92.9\% for cubic-feature ridge; medium and deep MLPs reach 95.3\% and 95.1\%. Across five shared validation splits, the RBF SVM averages 96.8\% (s.d. 0.4 points), and the repeated training-size curves show gains that taper at larger sizes. Matched-parameter comparisons favor two-layer over four-layer MLPs, while polynomial expansion raises validation accuracy with feature count and fit cost. Nonlinearity helps substantially on these derived features, but added depth does not guarantee better results.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -37,14 +37,14 @@ We hypothesize that nonlinear models and feature mappings will outperform linear
 \section{Task and Dataset}
 Each example is represented by 16 integer-valued descriptors derived from a black-and-white letter image: \texttt{x-box}, \texttt{y-box}, \texttt{width}, \texttt{high}, \texttt{onpix}, \texttt{x-bar}, \texttt{y-bar}, \texttt{x2bar}, \texttt{y2bar}, \texttt{xybar}, \texttt{x2ybr}, \texttt{xy2br}, \texttt{x-ege}, \texttt{xegvy}, \texttt{y-ege}, and \texttt{yegvx}. These summarize box position and size, the count and mean position of on-pixels, moments and correlations, and edge counts and their correlations; values are integers from 0 to 15. The target is the categorical capital letter A--Z. The data has 20,000 examples and no missing values \cite{uci_letter,frey_slate}.
 
-We use rows 1--16,000 as the training pool and rows 16,001--20,000 as the held-out test set. The original tuning split uses a fixed-seed random division of the pool into 12,000 training and 4,000 validation examples. StandardScaler is fit on each training subset and applied to its validation or test data. Repeated validation analyses use 20 shared stratified 80/20 splits of the 16,000-example pool (12,800 train and 3,200 validation examples); key cap comparisons use five paired stratified splits. The test set is used only after model settings are locked. Exact feature-vector overlap is analyzed after selection and does not affect tuning.
+We use rows 1--16,000 as the training pool and rows 16,001--20,000 as the held-out test set. The original tuning split uses a fixed-seed random division of the pool into 12,000 training and 4,000 validation examples. StandardScaler is fit on each training subset and applied to its validation or test data. Selected parameter and capacity comparisons use 20 shared stratified 80/20 splits (12,800 train and 3,200 validation examples). The completed repeated run evaluates all locked configurations and the original seven training sizes on five shared stratified 12,000/4,000 splits of the training pool. Key epoch-cap comparisons also use five paired splits. Broad parameter grids are single-split screens to bound compute; selected settings and explanatory comparisons are repeated, and grid cells are not treated as repeated estimates. All transformations are fit on training rows only. The fixed test set is used only after configurations are locked; exact feature-vector overlap is analyzed afterward and does not affect tuning.
 
 \section{Methods and Experimental Protocol}
 We compare one-hot ordinary least squares and ridge regression, multinomial logistic regression, a one-vs-rest perceptron, one-vs-one SVMs, and fully connected ReLU MLPs. The regression models predict one-hot class scores and select the largest score. Ridge regression uses explicit polynomial features; SVMs use linear, polynomial, and RBF kernels. Ridge regularization follows Hoerl and Kennard \cite{hoerl_kennard}; the perceptron follows Rosenblatt \cite{rosenblatt}; SVMs use maximum-margin and kernel methods \cite{cortes_vapnik,boser}, with LIBSVM implementation details from Chang and Lin \cite{chang_lin}. MLPs use backpropagation and Adam \cite{rumelhart,kingma} through scikit-learn \cite{pedregosa}. These methods span linear decision rules, nonlinear feature or kernel mappings, and learned hidden-layer representations without adding a new model family.
 
 We vary ridge penalty and polynomial degree; logistic penalty and inverse regularization strength; perceptron epochs and learning rate; SVM margin parameter, polynomial degree, and RBF width; and MLP depth, width, learning rate, and L2 penalty. These parameters control shrinkage, nonlinear flexibility, margin/kernel shape, optimization speed, and network capacity. For MLPs, the original architecture screen tests depths one through four and widths 16, 32, 64, and 128; further comparisons match parameter counts near 2,500 and 6,900. ReLU activation, Adam, batch size 200, and other settings are held fixed as detailed in Appendix~\ref{app:sweeps}. MLP training has no validation-based early stopping: scikit-learn stops when training loss fails to improve by its tolerance for ten epochs or reaches the iteration ceiling. The original ceiling was 150 epochs; higher-cap comparisons use 1,000, with a 5,000 ceiling for the slowest tested learning rate. Here, one epoch is one pass through the training data.
 
-The original one-split sweeps select the configurations used for the locked test comparison; models are retrained on the full 16,000-example pool for final evaluation. Additional one-split joint grids screen RBF-SVM $C\times\gamma$ and MLP learning-rate $\times$ L2 effects; their heatmaps are screening evidence, not repeated estimates. Selected settings and explanatory comparisons are evaluated on shared repeated validation splits, with standard deviations reported across splits. The MLP training-size analysis uses the original seven training sizes, with five high-cap seeds at each size and no per-size retuning. Final test accuracy intervals use 1,000 bootstrap resamples of the fixed held-out examples; these quantify test-example uncertainty, while the seed standard deviations in Table~\ref{tab:final} quantify run variation for stochastic models. The held-out test labels are not used to choose settings.
+The original sweeps and additional joint grids screen RBF-SVM $C\times\gamma$ and MLP learning-rate $\times$ L2 effects. Because evaluating every grid cell repeatedly would multiply the broad search cost, each grid is used only as single-split screening evidence; the selected configurations and explanatory comparisons are then repeated on shared splits. The 20-split results describe selected interactions and matched-capacity settings; the completed five-split run evaluates every locked final configuration and repeats all seven original training sizes without retuning. Its 1,000-epoch MLP ceiling was not reached by any fit. Final test accuracy intervals use 1,000 bootstrap resamples of the fixed held-out examples; these quantify test-example uncertainty, while Table~\ref{tab:final} reports seed variation for stochastic test fits and Table~\ref{tab:repeatval} reports five-split validation variation. The held-out test labels do not influence configuration choice.
 
 \section{Experiments, Results, and Discussion}
 \subsection{Test performance and nonlinearity}
@@ -52,77 +52,92 @@ Table~\ref{tab:final} reports the locked test results. Linear SVM is the stronge
 
 The selected RBF SVM gains 13.4 points over the linear SVM and 0.95 points over the polynomial SVM; the paired test-set bootstrap interval for the latter difference is 0.55--1.35 points. Cubic-feature ridge gains 38.1 points over raw-feature ridge. These contrasts indicate that nonlinearity accounts for much of the improvement, while the difference among strong nonlinear models is smaller. They do not isolate a single source of gain: the models use different regularization and decision rules, and their configurations were selected using validation data.
 
-The raw-feature least-squares and ridge models both score 54.7\%; their training accuracy is about 56.0\%, so shrinkage does not address their low-capacity fit. Logistic regression reaches 77.4\% and the perceptron 50.8\%. In contrast, degree-three ridge attains 95.0\% training accuracy and 92.9\% test accuracy, while the RBF SVM attains 99.7\% training and 97.4\% test accuracy. This pattern supports a representation limitation in the linear baselines, while the nonlinear models' train--test gaps caution against equating training fit with generalization. Bootstrap intervals in Table~\ref{tab:final} reflect variation over held-out examples; the listed seed standard deviations show run variation for the five-run stochastic fits. The deterministic final fits have one run, shown explicitly.
+The raw-feature least-squares and ridge models both score 54.7\%; their training accuracy is about 56.0\%, so shrinkage does not address their low-capacity fit. Logistic regression reaches 77.4\% and the perceptron 50.8\%. In contrast, degree-three ridge attains 95.0\% training accuracy and 92.9\% test accuracy, while the RBF SVM attains 99.7\% training and 97.4\% test accuracy. This pattern supports a representation limitation in the linear baselines, while the nonlinear models' train--test gaps caution against equating training fit with generalization. Bootstrap intervals in Table~\ref{tab:final} reflect variation over held-out examples; seed standard deviations there apply only to the five-run stochastic test fits. The new five-split validation comparison covers all 11 locked configurations: RBF SVM averages 96.79\% (s.d. 0.43), polynomial SVM 95.80\% (0.29), and medium MLP 94.32\% (0.36). On the same splits, RBF exceeds polynomial SVM by 0.99 points on average (paired s.d. 0.36; positive in all five splits), while deterministic-model variability is now reported separately in Table~\ref{tab:repeatval}. Figure~\ref{fig:repeatmodels} shows the full comparison. These validation estimates describe split-to-split variation, not additional test-set trials.
 
 The polynomial SVM also fits the training pool closely (99.0\%) but scores 96.4\% on test; the medium and deep MLPs score 97.7\% and 97.5\% on training, with 95.3\% and 95.1\% on test. Their smaller gaps than the RBF SVM do not imply better generalization: the RBF remains more accurate on the fixed test set. These train--test differences are descriptive rather than a separate estimate of overfitting, since the test set is a single fixed sample and the selected configurations differ in model family and tuning history.
+
+The per-letter table shows that the aggregate nonlinear-model gain also appears on a difficult class: H has the lowest F1 for each representative model, but its F1 is 0.921 for RBF SVM versus 0.531 for logistic regression. Polynomial ridge and deep MLP score 0.838 and 0.905 on H. Thus, nonlinear decision functions improve the weakest class in these selected models, though none removes the class-specific errors. For the RBF SVM, the largest directed confusions are I-to-J (6), H-to-D (5), and P-to-F (5); these are small counts on the fixed test set and are descriptive rather than estimates of future confusion rates.
 
 \input{table2.tex}
 
 \subsection{Parameter interactions, capacity, and polynomial complexity}
-Figure~\ref{fig:explore} shows screening surfaces in which strong RBF-SVM accuracy occurs across a diagonal region of $C$ and $\gamma$, indicating interaction between margin and kernel width. In repeated validation, the selected RBF setting $(C=10,\gamma=0.1)$ averages 97.16\% (split s.d. 0.24 points) over 20 splits; nearby settings $(30,0.1)$ and $(3,0.3)$ average 97.11\% and 97.02\%. The small spread across these candidates suggests a high-performing region rather than a sharply isolated optimum. The leading MLP settings $(0.003,0.1)$ and $(0.001,0.1)$ are nearly tied at 95.49\% (s.d. 0.40) and 95.48\% (s.d. 0.44). A lower learning rate of $0.0003$ averages 95.34\% but requires an average of 646 epochs to converge, compared with 156 epochs at $0.003$. These comparisons show that a slight accuracy difference can come with substantially more optimization, and do not establish a unique best pair.
+Figure~\ref{fig:explore} shows the single-split screening surfaces: strong RBF-SVM accuracy occurs across a diagonal region of $C$ and $\gamma$, indicating interaction between margin and kernel width. Repeated validation of selected RBF settings gives 97.16\% (s.d. 0.24 points) for $(C=10,\gamma=0.1)$ over 20 splits; nearby $(30,0.1)$ and $(3,0.3)$ settings average 97.11\% and 97.02\%. This supports a high-performing region rather than a sharply isolated optimum. The leading MLP settings $(0.003,0.1)$ and $(0.001,0.1)$ are nearly tied at 95.49\% (s.d. 0.40) and 95.48\% (s.d. 0.44). A lower learning rate of $0.0003$ averages 95.34\% but requires an average of 646 epochs to converge, compared with 156 at $0.003$. These repeated selected comparisons explain the screening surface without treating each grid point as a repeated experiment.
 
 At approximately 2,500 parameters, the two-layer MLP scores 93.6\% (split s.d. 0.51 points) versus 91.4\% (0.86) for four layers; at about 6,900 parameters, the scores are 95.5\% (0.40) and 94.2\% (0.64) over 20 splits. Thus, greater depth does not improve performance at the tested matched budgets. The one-layer setting at about 6,900 parameters reaches 95.0\% (0.46), close to the two-layer model, so the result does not show a uniform advantage for adding depth. Polynomial ridge accuracy rises from 55.6\% with 16 features to 79.8\% with 152 and 93.1\% with 968. Appendix~\ref{app:complexity} reports these feature counts, parameter/support-vector counts, and timing measurements.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig12_converged_exploration.pdf}
-  \caption{Validation exploration: single-split RBF and converged MLP interaction screens, repeated matched-parameter MLP comparisons (mean and split standard deviation), and polynomial feature complexity.}
+\caption{Validation exploration: the RBF and MLP joint grids are single-split screens; matched-parameter MLP means have 95\% t intervals over 20 splits; polynomial accuracy has 95\% t intervals over 20 splits and fit time has standard-deviation bars over five measurements.}
   \label{fig:explore}
 \end{figure*}
 
 \subsection{Training-set size and convergence}
-Figure~\ref{fig:size} replaces the earlier MLP curve with five-seed high-cap results at the same seven training sizes. Mean validation accuracy rises from 62.3\% at 250 examples to 94.3\% at 12,000, increasing at each size. The increase is steepest early: accuracy rises 23.6 points from 250 to 2,000 examples, then 1.0 point from 8,000 to 12,000. This suggests diminishing gains over the observed range, not a demonstrated asymptote. Other model curves retain their original settings and results; no model is retuned by training size.
+Figure~\ref{fig:size} replaces the earlier curve with five-split, higher-cap results for all five fixed model configurations at the same seven training sizes. The 64--64 MLP rises from 64.5\% at 250 examples to 94.6\% at 12,000, with gains at every size; its increase is 21.0 points from 250 to 2,000 examples and 1.1 points from 8,000 to 12,000. The RBF SVM reaches 96.8\% at 12,000 examples, while linear ridge remains near 55.6\%. All curves improve as data grows, but the gains taper at larger sizes; this does not establish an asymptote. Error bars show 95\% t intervals across the five shared splits. Configurations were fixed throughout, so the curves describe data-size effects for selected settings rather than retuning at each size.
+
+The repeated curves also show that the model ranking depends on sample size. At 250 examples, MLP and RBF validation means are nearly tied (64.5\% and 64.3\%); by 12,000, the RBF SVM leads the MLP by 2.2 points (96.8\% versus 94.6\%). The polynomial ridge curve catches up quickly to the MLP as training data grows, reaching 93.2\% at 12,000, whereas raw-feature ridge rises only to 55.6\%. These observations support the value of a nonlinear representation and a flexible classifier, but only for the frozen configurations and observed range; they do not imply that the same ordering holds after retuning at each size.
 
 The 150-epoch ceiling materially affected some, but not all, MLP settings. Across five paired validation splits, the medium MLP at learning rate $10^{-4}$ and L2 $10^{-4}$ averaged 87.8\% at 150 epochs and 94.7\% after convergence, a paired gain of 6.93 percentage points; the fits converged after 1,196--1,337 epochs. A separate fit of this setting that was still unfinished at 1,000 epochs converged at epoch 1,187. By contrast, the simple MLP's mean paired change was zero across five seeds when moving from 150 to 1,000. Limited compute can therefore cap measured accuracy for slow-converging settings, although extra compute does not guarantee improvement for every setting. Main results use converged values where available.
 
-\begin{figure}[!b]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=0.98\columnwidth]{figures/fig10_training_size_highcap.pdf}
-  \caption{Validation accuracy by training-set size. The MLP is the five-seed high-cap mean with standard-deviation bars; other curves retain the original study's results.}
+  \includegraphics[width=\textwidth]{figures/fig13_training_size_repeated.pdf}
+  \caption{Validation accuracy by training-set size for five locked configurations on five shared stratified splits. Points show means and error bars show 95\% t intervals; no configuration is retuned by size. The MLP fits converged below the 1,000-epoch ceiling.}
   \label{fig:size}
-\end{figure}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig14_locked_models_repeated.pdf}
+  \caption{Validation accuracy of all locked model configurations on five shared stratified 12,000/4,000 splits. Bars show means and error bars show 95\% t intervals; fixed test results are reported separately in Table~\ref{tab:final}.}
+  \label{fig:repeatmodels}
+\end{figure*}
 
 \subsection{Feature use and test errors}
-Validation permutation importance averaged over five validation splits is broadly consistent across the RBF SVM, polynomial ridge, and medium MLP: edge and second-moment features rank among the most influential (Appendix~\ref{app:features}). This is descriptive model reliance, not a causal feature effect. On the held-out set, exact feature overlap is associated with higher accuracy: the RBF SVM scores 100.0\% on 380 overlapping examples and 97.1\% on 3,620 non-overlapping examples; the deep MLP scores 99.6\% and 94.7\%, respectively. As Table~\ref{tab:perletter} details, H has the lowest F1 among the letters for all four representative models. The largest directed RBF-SVM confusions are I$\to$J (6), H$\to$D (5), and P$\to$F (5). These post-selection test analyses do not feed back into tuning.
+Validation permutation importance averaged over five validation splits is broadly consistent across the RBF SVM, polynomial ridge, and medium MLP: edge and second-moment features rank among the most influential (Appendix~\ref{app:features}). Figure~\ref{fig:features} now shows between-split variability; the ranking is descriptive model reliance, not a causal feature effect. On the held-out set, exact feature overlap is associated with higher accuracy: the RBF SVM scores 100.0\% on 380 overlapping examples and 97.1\% on 3,620 non-overlapping examples; the deep MLP scores 99.6\% and 94.7\%, respectively. As Table~\ref{tab:perletter} details, H has the lowest F1 among the letters for all four representative models. The largest directed RBF-SVM confusions are I$\to$J (6), H$\to$D (5), and P$\to$F (5). These post-selection test analyses do not feed back into tuning.
 
 More specifically, $y$-edge has the largest mean permutation drop for all three validation model families (0.266 for RBF SVM, 0.293 for polynomial ridge, and 0.344 for the MLP); $x$-edge and $x2bar$ also rank near the top in each. Polynomial ridge places “onpix” among its next most important features, unlike the two other models. Such differences are consistent with models distributing reliance differently across correlated descriptors. The overlap results show that exact repeats are easier for these selected classifiers: logistic regression rises from 75.4\% on non-overlapping examples to 95.5\% on overlapping examples, compared with 97.1\% and 100.0\% for the RBF SVM. This large logistic gap suggests that the overlapping subset is easier for the linear model, but does not establish that duplication alone causes the difference. Most test examples (3,620/4,000) do not overlap, and nonlinear-model accuracy remains high on them. Because repeated descriptors may still be close in feature space, this split is not a measure of generalization to a new source or handwriting domain.
 
+The overlap contrast is much larger for logistic regression (20.1 points) than for RBF SVM (2.9 points), while the deep MLP's corresponding difference is 4.9 points. This pattern is consistent with the linear model benefiting more from exact training-pool repeats, but overlap status is not randomized and the groups may differ in difficulty. The high non-overlap scores of the nonlinear models (97.1\% for RBF SVM and 94.7\% for deep MLP) show that their performance is not limited to exact repeats in this split.
+
 \subsection{Efficiency and interpretation}
-Polynomial expansion improves validation accuracy as feature count and fit time rise: degree three has 968 features and reaches 93.1\%, compared with 16 features and 55.6\% for the linear model. In the repeated timing comparison, degree-three fit time is $0.275\pm0.017$ seconds, versus $0.022\pm0.001$ seconds for degree one. The RBF SVM attains the highest test accuracy while retaining 5,881 support vectors; the 64--64 MLP has 6,938 trainable parameters. Their measured fit times are $1.023\pm0.011$ and $4.63\pm0.92$ seconds, respectively, while prediction times are $1.045\pm0.012$ seconds for the SVM and $0.00279\pm0.00002$ seconds for the MLP. Thus, the MLP fit takes longer in this timing procedure, while its prediction is faster; the SVM's support-vector representation has a substantial prediction cost. Timings use a consistent serial procedure and include preprocessing, but remain hardware- and software-specific. The broader pattern is that nonlinearity explains substantial gains, whereas added network depth and added compute are not universally beneficial. Because the dataset represents synthetic font distortions through engineered descriptors, these findings do not establish performance on handwriting or raw-image OCR.
+Polynomial expansion improves validation accuracy as feature count and fit time rise: degree three has 968 features and reaches 93.1\%, compared with 16 features and 55.6\% for the linear model. Its measured fit is about 12.7 times slower and prediction about 11.8 times slower than degree one, while adding 37.5 validation-accuracy points. The RBF SVM attains the highest test accuracy while retaining 5,881 support vectors; the 64--64 MLP has 6,938 trainable parameters. Their measured fit times are $1.023\pm0.011$ and $4.63\pm0.92$ seconds, respectively, while prediction times are $1.045\pm0.012$ seconds for the SVM and $0.00279\pm0.00002$ seconds for the MLP. Under this procedure, MLP fitting is about 4.5 times slower, but its prediction is about 375 times faster; the SVM's support-vector representation has a substantial prediction cost. Timings include preprocessing and use a consistent serial procedure, but remain hardware- and software-specific. The broader pattern is that nonlinearity explains substantial gains, whereas added network depth and added compute are not universally beneficial. Because the dataset represents synthetic font distortions through engineered descriptors, these findings do not establish performance on handwriting or raw-image OCR.
 
 \section{Conclusion}
 On the UCI Letter Recognition benchmark, nonlinear models and polynomial features improve classification over linear decision rules. The RBF SVM is most accurate; greater MLP depth did not improve matched-budget results, and extra training helped only slow settings. Handwriting performance remains untested.
 
 \clearpage
 \appendices
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
 \section{Complexity and timing results}\label{app:complexity}
-Table~\ref{tab:complexity} reports polynomial feature counts and serial fit/prediction time on 12,000 training examples. Timing includes preprocessing and summarizes five measurements. Validation accuracy is mean and standard deviation across 20 shared splits. SVM size is support-vector count; MLP size is trainable parameters.
+Table~\ref{tab:complexity} reports polynomial feature counts and serial fit/prediction time on 12,000 training examples. Timing includes preprocessing and summarizes five measurements. Validation accuracy is reported as the mean and 95\% t interval across 20 shared splits. The polynomial accuracy and timing variability are also shown in Fig.~\ref{fig:explore}. SVM size is support-vector count; MLP size is trainable parameters.
 
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Validation accuracy and model size with serial fit/prediction time (mean $\pm$ s.d.; five timings). Validation accuracy is mean $\pm$ split s.d. across 20 splits.}
+\caption{Validation accuracy and model size with serial fit/prediction time. Validation accuracy is mean [95\% t CI] across 20 shared splits; fit and prediction time are mean $\pm$ s.d. across five measurements.}
 \label{tab:complexity}
 \begin{tabular}{@{}lrrcc@{}}
 \toprule
-Model & Size measure & Val. acc. (\%) & Fit (s) & Predict (s) \\
+Model & Size measure & Val. acc. [95\% CI] (\%) & Fit (s) & Predict (s) \\
 \midrule
-Polynomial ridge, degree 1 & 16 features & $55.6\pm0.9$ & $0.022\pm0.001$ & $0.004\pm0.004$ \\
-Polynomial ridge, degree 2 & 152 features & $79.8\pm0.5$ & $0.112\pm0.012$ & $0.022\pm0.009$ \\
-Polynomial ridge, degree 3 & 968 features & $93.1\pm0.4$ & $0.275\pm0.017$ & $0.047\pm0.005$ \\
-RBF SVM & 5,881 SVs & $97.16\pm0.24$ & $1.023\pm0.011$ & $1.045\pm0.012$ \\
-MLP, 64--64 & 6,938 parameters & $95.49\pm0.40$ & $4.63\pm0.92$ & $0.00279\pm0.00002$ \\
+Polynomial ridge, degree 1 & 16 features & $55.58\ [55.15,56.01]$ & $0.022\pm0.001$ & $0.004\pm0.004$ \\
+Polynomial ridge, degree 2 & 152 features & $79.79\ [79.54,80.05]$ & $0.112\pm0.012$ & $0.022\pm0.009$ \\
+Polynomial ridge, degree 3 & 968 features & $93.11\ [92.90,93.31]$ & $0.275\pm0.017$ & $0.047\pm0.005$ \\
+RBF SVM & 5,881 SVs & $97.16\ [97.05,97.27]$ & $1.023\pm0.011$ & $1.045\pm0.012$ \\
+MLP, 64--64 & 6,938 parameters & $95.49\ [95.30,95.67]$ & $4.63\pm0.92$ & $0.00279\pm0.00002$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Feature importance}\label{app:features}
-Figure~\ref{fig:features} shows validation permutation importance: the plotted value is the accuracy drop after shuffling a feature. The edge features \texttt{y-ege} and \texttt{x-ege}, and second-moment features \texttt{x2bar} and \texttt{y2bar}, rank highly across the representative model families.
+Figure~\ref{fig:features} shows validation permutation importance: the plotted value is the accuracy drop after shuffling a feature, averaged across five validation splits; error bars show 95\% t intervals across splits. The edge features \texttt{y-ege} and \texttt{x-ege}, and second-moment features \texttt{x2bar} and \texttt{y2bar}, rank highly across the representative model families.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.9\textwidth]{figures/fig11_features_converged.pdf}
-  \caption{Validation permutation importance for representative models. Larger accuracy drops indicate stronger reliance on a feature in a fitted model.}
+  \caption{Validation permutation importance for representative models. Bars show five-split means and error bars show 95\% t intervals. Larger accuracy drops indicate stronger reliance on a feature in a fitted model.}
   \label{fig:features}
 \end{figure*}
 
@@ -166,6 +181,33 @@ W & 0.862 & 0.899 & 0.880 & 0.951 & 0.971 & 0.961 & 0.986 & 0.993 & 0.989 & 0.96
 X & 0.730 & 0.818 & 0.772 & 0.794 & 0.969 & 0.873 & 0.969 & 0.975 & 0.972 & 0.964 & 0.972 & 0.968 \\
 Y & 0.830 & 0.841 & 0.836 & 0.951 & 0.945 & 0.948 & 0.993 & 0.986 & 0.990 & 0.918 & 0.943 & 0.931 \\
 Z & 0.799 & 0.753 & 0.775 & 0.975 & 0.968 & 0.971 & 0.981 & 0.994 & 0.987 & 0.974 & 0.967 & 0.971 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Repeated validation comparison}\label{app:repeatval}
+Table~\ref{tab:repeatval} gives the mean and standard deviation behind Fig.~\ref{fig:repeatmodels}. The five paired splits reuse observations from the same 16,000-example pool; these values quantify sensitivity to the split and stochastic initialization, not independent test-set uncertainty.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Validation accuracy for locked configurations over five shared stratified 12,000/4,000 splits (mean $\pm$ split s.d. and 95\% t CI).}
+\label{tab:repeatval}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Model & Mean $\pm$ SD (\%); 95\% CI \\
+\midrule
+OLS linear regression & $55.61\pm0.54$; $[54.95,56.28]$ \\
+Ridge regression & $55.62\pm0.52$; $[54.97,56.26]$ \\
+Polynomial ridge, degree 3 & $93.16\pm0.21$; $[92.90,93.42]$ \\
+Logistic regression & $77.35\pm0.33$; $[76.93,77.76]$ \\
+Perceptron & $51.02\pm2.19$; $[48.30,53.73]$ \\
+SVM, linear kernel & $85.34\pm0.61$; $[84.58,86.10]$ \\
+SVM, polynomial kernel & $95.80\pm0.29$; $[95.45,96.15]$ \\
+SVM, RBF kernel & $96.79\pm0.43$; $[96.26,97.32]$ \\
+MLP, simple & $85.01\pm0.69$; $[84.16,85.86]$ \\
+MLP, medium & $94.32\pm0.36$; $[93.88,94.77]$ \\
+MLP, deep & $94.06\pm0.46$; $[93.49,94.63]$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -20,7 +20,18 @@ The study retains the UCI Letter Recognition dataset, its original model familie
 - `table2.tex` reports locked-test accuracy, test-example bootstrap intervals, seed standard deviations and run counts, macro-F1, and no-overlap accuracy. Single-run deterministic fits are shown as `n=1`; bootstrap intervals are not presented as training-run variability.
 - The focused plotting script is `code/plot_highcap_learning_curve.py`. It regenerates `figures/fig10_training_size_highcap.pdf`, `figures/fig11_features_converged.pdf`, and `figures/fig12_converged_exploration.pdf` from saved results; it does not fit models.
 - `README.txt`'s report-format line was changed to describe IEEE conference format.
-- The current compiled `paper.pdf` is 8 pages: 4 pages of main body, 3 pages of appendix, and 1 references page. It was compiled twice after the latest edits. The local TeX installation did not include `IEEEtran.cls`; compilation used an extracted IEEEtran class in `/tmp`. On Debian, install `texlive-publishers`; Overleaf's IEEE conference template includes the class.
+- The current compiled `paper.pdf` is 10 pages: 6 pages of main body, 3 pages of appendix, and 1 references page. It compiled twice with the installed `IEEEtran.cls`; the appendix and references start on separate pages.
+- The report now uses the completed five-split high-cap run for all five training-size curves and all 11 locked validation configurations. Main figures show 95% t intervals where repeated results support them; broad joint grids remain clearly labeled as single-split screening.
+
+## Changes since the previous push
+
+- Added `code/repeat522.py` and `tests/test_repeat522.py` for the final repeated validation protocol. The completed run used five shared stratified splits of the original 16,000-row training pool, retained the locked configurations, applied a 1,000-epoch MLP ceiling, and did not read held-out test rows.
+- The runner's test file is included for reproducibility; it was not executed during this report update.
+- Added the run log and reproducible outputs: `logs/exploration522/exploration522finalrepeatsoutput.txt` and the `results/exploration522_repeat522_{manifest,records,summary}` files (JSONL records, JSON summary, and CSV summary). All 210 planned fits completed; none of the MLP fits reached the ceiling.
+- Added figures 13–14 for the five-split training-size curves and the 11 locked validation configurations. Updated figures 11–12 to show uncertainty where repeated data support it, and revised the high-cap plotting script accordingly.
+- Expanded `paper.tex` and rebuilt `paper.pdf`: the main text now analyzes the repeated curves and locked-model comparisons; the appendix includes their uncertainty summaries alongside focused per-letter, feature, polynomial, and complexity results. It retains single-split joint grids as explicitly labeled screening evidence.
+- Updated `README.txt` with the repeated-run command and artifact locations. No training or test-set evaluation was run while editing the report.
+- New repeated-split results: at 12,000 training examples, RBF SVM validation accuracy averaged 96.79%, polynomial SVM 95.80%, and medium MLP 94.32%. The 64–64 MLP training-size curve increased from 64.5% at 250 examples to 94.6% at 12,000. These are five-split validation results, not held-out test estimates.
 
 ## Main findings currently reported
 
@@ -29,7 +40,8 @@ The study retains the UCI Letter Recognition dataset, its original model familie
 - Across 20 shared stratified validation splits, selected RBF SVM `(C=10, gamma=0.1)` averages 97.16% (split SD 0.24 percentage points). Selected MLP learning-rate/L2 settings `(0.003, 0.1)` and `(0.001, 0.1)` average 95.49% (SD 0.40) and 95.48% (SD 0.44).
 - At roughly matched parameter counts, two-layer MLPs outperform four-layer MLPs in the tested comparisons: about 93.6% vs. 91.4% near 2,500 parameters, and 95.5% vs. 94.2% near 6,900 parameters. A one-layer network is close to the two-layer network at both budgets.
 - Polynomial ridge validation accuracy rises from 55.6% with 16 features to 79.8% with 152 and 93.1% with 968; fit time rises with feature count.
-- The replacement MLP training-size curve uses five high-cap seeds at each of the original seven sizes. Mean validation accuracy rises from 62.3% at 250 training examples to 94.3% at 12,000. Other model curves retain the original single-split results and were not retuned by training size.
+- The replacement training-size analysis repeats all five fixed model curves across five shared stratified splits. The 64–64 MLP mean rises from 64.5% at 250 examples to 94.6% at 12,000; RBF SVM reaches 96.8%, and linear ridge 55.6%. Configurations are not retuned by size.
+- The latest repeated validation comparison averages 96.79% for RBF SVM, 95.80% for polynomial SVM, and 94.32% for medium MLP over five shared splits. RBF exceeds polynomial SVM in all five paired splits by a mean 0.99 points; split variability and 95% t intervals for all 11 models appear in the appendix.
 - In five paired cap comparisons, the medium MLP at learning rate `1e-4` and L2 `1e-4` improves from an average 87.8% at 150 epochs to 94.7% after convergence; convergence took 1,196–1,337 epochs. A separate run that was unfinished at 1,000 epochs converged at epoch 1,187. The simple MLP's mean paired change from 150 to 1,000 epochs was zero across five seeds.
 - Permutation importance across five validation splits consistently ranks `y-ege`, `x-ege`, and `x2bar` highly across the representative model families. H has the lowest F1 for all four models in the per-letter table. Exact overlap with training is associated with higher test accuracy, though overlap analysis is post-selection and is not evidence that duplicates alone cause the difference.
 - The timing comparison reports five serial measurements and model-size measures: polynomial feature count, RBF support-vector count, and MLP parameter count. The RBF SVM fits faster but predicts more slowly than the measured 64–64 MLP in this setup; timings are hardware/software-specific.
@@ -40,17 +52,18 @@ These are explicitly visible in the report and should not be obscured or represe
 
 1. **Five-repetition requirement:** MLP and perceptron results with five seeds, the 20-split validation comparisons, and the five-repeat timing study report variability. Several deterministic final-test model fits have only one run (`n=1`). Their test bootstrap intervals quantify uncertainty over test examples, not across training trials.
 2. **Single-split screening:** RBF and MLP joint grids are labeled as screening evidence from one split; selected configurations and key explanatory comparisons are repeated separately. The instructor may decide whether this meets the assignment's minimum-five-trials rule for grid experiments.
-3. **Figures without plotted variability:** The MLP size curve has five-seed error bars. The retained original model curves are single-split results; the feature-importance figure and polynomial panel do not show uncertainty bars. The text and saved tables report repeated-split values where available. This was left as-is pending instructor guidance.
-4. **Report length:** The current main body is four IEEE pages. The assignment allows up to six body pages and says six is typical; it warns that a shorter paper may lack detail. The appendix and references do not count toward that body limit. Consider instructor feedback before adding material solely to reach six pages.
-5. **Domain scope:** The benchmark contains synthetic-font examples represented by engineered numerical descriptors, not raw handwritten images. The paper does not claim handwriting or raw-image OCR performance.
-6. **Timing portability:** Timings include the documented serial procedure and preprocessing, but are specific to the host and software environment; they should not be generalized as device-independent performance.
+3. **Per-letter test estimates:** Per-letter precision, recall, and F1 are included for four representative models. The deep MLP aggregates five seeds; deterministic representatives are single locked fits on the fixed test set. Their test bootstrap intervals are not per-training-run variability.
+4. **Domain scope:** The benchmark contains synthetic-font examples represented by engineered numerical descriptors, not raw handwritten images. The paper does not claim handwriting or raw-image OCR performance.
+5. **Timing portability:** Timings include the documented serial procedure and preprocessing, but are specific to the host and software environment; they should not be generalized as device-independent performance.
 
 ## Useful workspace artifacts
 
 - Report source: `paper.tex`, `table2.tex`
 - Current compiled report: `paper.pdf`
 - Plot generator: `code/plot_highcap_learning_curve.py`
-- New figures: `figures/fig10_training_size_highcap.pdf`, `figures/fig11_features_converged.pdf`, `figures/fig12_converged_exploration.pdf`
+- New final-repeat runner: `code/repeat522.py`; it repeats the original seven training sizes and all locked final model configurations on five shared stratified 12,000/4,000 validation splits. It reads only the first 16,000 dataset rows, uses a 1,000-epoch MLP ceiling, and checkpoints independently from prior runs.
+- Completed repeated-run outputs: `results/exploration522_repeat522_records.jsonl`, `results/exploration522_repeat522_summary.json`, `results/exploration522_repeat522_summary.csv`, and `results/exploration522_repeat522_manifest.json`; the 210-fit run completed with no MLP fits hitting the 1,000-epoch ceiling and did not read held-out test rows.
+- Repeated-analysis plots: `figures/fig13_training_size_repeated.pdf` and `figures/fig14_locked_models_repeated.pdf`. The plotting script also adds supported confidence intervals to `figures/fig11_features_converged.pdf` and the polynomial panel in `figures/fig12_converged_exploration.pdf`.
 - Saved follow-up exploration summaries and detailed records: `results/exploration522*_summary.json`, `results/exploration522*_records.jsonl`, feature/timing/per-letter CSVs, and the cap-completion prediction archive
 - Run logs: `logs/exploration522/`; archived LaTeX compile log: `logs/latex/paper.log` (a new `pdflatex` run writes `paper.log` at the project root, which is git-ignored)
 - Exploration environments and dependencies: `.venv522/` for the experiment runner, `.venv/` for plotting utilities, and `requirements-exploration522.txt`
@@ -59,8 +72,7 @@ The report itself contains its tables and analysis; it does not ask the reader t
 
 ## Suggested next steps
 
-1. Review `paper.pdf` visually at normal reading size, especially the two main figures, the per-letter appendix table, and the hyperparameter table; check the final Overleaf build with the IEEE conference template.
-2. Ask the instructor about the four unresolved grading points above: single-run deterministic final fits, screening-grid repetitions, variability presentation, and whether a four-page body is sufficiently detailed.
-3. If the instructor requires more repetitions, determine which specific experiments need repeating before any new runs. Keep the last 4,000 rows locked for final evaluation; do not use their results to tune settings.
-4. If instructor feedback requires new evidence, update the report from actual saved/new run outputs, preserve the existing artifacts, and regenerate figures from the plotting script. Do not invent trial variability or label bootstrap resamples as repeated training runs.
-5. Before submission, confirm the submitted PDF is the final compile and that no external results file is required; the report is intended to be self-contained.
+1. Review `paper.pdf` visually at normal reading size, especially the repeated comparison figures, the per-letter appendix table, and the hyperparameter table; then confirm the Overleaf build uses the IEEE conference template.
+2. Ask the instructor whether the single-split screening grids satisfy the minimum-five-trials expectation. The report labels them as screening and separates their evidence from repeated comparisons.
+3. If further repetitions are required, identify the specific experiment first. The final 4,000 dataset rows must remain locked for evaluation, not tuning.
+4. Submit the self-contained PDF and matching Overleaf source; the report does not require an external results file.

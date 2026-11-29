@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.stats import t as student_t
 
 plt.rcParams.update({
     "font.size": 9,
@@ -126,15 +127,23 @@ def plot_converged_exploration() -> None:
             by_config[row["config"]].append(float(row["fit_seconds_wall"]))
     ax = axes[1, 1]
     feat = [r["feature_count"] for r in poly]
-    ax.plot(feat, [r["mean_accuracy"] for r in poly], "o-")
+    poly_ci = [student_t.ppf(0.975, r["n_splits"] - 1)
+               * r["sd_accuracy"] / np.sqrt(r["n_splits"]) for r in poly]
+    ax.errorbar(feat, [r["mean_accuracy"] for r in poly],
+                yerr=poly_ci, fmt="o-", capsize=2,
+                label="validation accuracy (95% t CI; 20 splits)")
     ax.set_xlabel("Polynomial feature count")
     ax.set_ylabel("Validation accuracy")
     ax2 = ax.twinx()
     fit = []
+    fit_sd = []
     for row in poly:
         config = json.dumps({"degree": row["degree"], "alpha": row["alpha"]}, sort_keys=True)
-        fit.append(float(np.mean(by_config[config])))
-    ax2.plot(feat, fit, "s--", color="tab:red")
+        samples = np.asarray(by_config[config], dtype=float)
+        fit.append(float(np.mean(samples)))
+        fit_sd.append(float(np.std(samples, ddof=1)))
+    ax2.errorbar(feat, fit, yerr=fit_sd, fmt="s--", color="tab:red", capsize=2,
+                 label="fit time (5 measurements, mean $\\pm$ SD)")
     ax2.set_ylabel("Fit time (s)", color="tab:red")
     ax.set_title("Polynomial ridge complexity")
 
@@ -157,15 +166,20 @@ def plot_converged_feature_importance() -> None:
     families = ["RBF SVM", "Polynomial ridge", "MLP 64--64"]
     features = sorted({feature for _, feature in values})
     means = {key: float(np.mean(v)) for key, v in values.items()}
+    cis = {key: (float(student_t.ppf(0.975, len(v) - 1)
+                       * np.std(v, ddof=1) / np.sqrt(len(v))) if len(v) > 1 else 0.0)
+           for key, v in values.items()}
     order = sorted(features, key=lambda feature: max(abs(means.get((fam, feature), 0)) for fam in families))
     y = np.arange(len(order))
     fig, ax = plt.subplots(figsize=(7.1, 4.3))
     width = 0.25
     for i, family in enumerate(families):
         ax.barh(y + (i - 1) * width,
-                [means.get((family, f), 0) for f in order], height=width, label=family)
+                [means.get((family, f), 0) for f in order], height=width,
+                xerr=[cis.get((family, f), 0) for f in order], capsize=1.5,
+                label=family)
     ax.set_yticks(y, order)
-    ax.set_xlabel("Validation accuracy drop after feature permutation")
+    ax.set_xlabel("Validation accuracy drop after feature permutation (mean and 95% t CI)")
     ax.set_title("Validation permutation importance")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout(pad=0.4)

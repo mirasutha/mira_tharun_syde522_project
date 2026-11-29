@@ -1,0 +1,126 @@
+{
+  "protocol": "repeat522-v1",
+  "training_pool_sha256": "6626e97257f8033d5de3cef75cabc1886d083467a1c2f4b0793bf624cf946b11",
+  "training_rows": 16000,
+  "feature_names": [
+    "x-box",
+    "y-box",
+    "width",
+    "high",
+    "onpix",
+    "x-bar",
+    "y-bar",
+    "x2bar",
+    "y2bar",
+    "xybar",
+    "x2ybr",
+    "xy2br",
+    "x-ege",
+    "xegvy",
+    "y-ege",
+    "yegvx"
+  ],
+  "n_splits": 5,
+  "seed": 522,
+  "workers": 6,
+  "test_fraction": 0.25,
+  "train_sizes": [
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000,
+    12000
+  ],
+  "mlp_max_iter": 1000,
+  "expected_fits": 210,
+  "curve_configs": {
+    "ridge": {
+      "alpha": 10.0
+    },
+    "poly_ridge": {
+      "degree": 3,
+      "alpha": 1.0
+    },
+    "logistic": {
+      "penalty": "l2",
+      "C": 10.0
+    },
+    "rbf_svm": {
+      "C": 10.0,
+      "gamma": 0.1
+    },
+    "mlp_curve": {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.001,
+      "alpha": 0.0001,
+      "batch_size": "auto",
+      "max_iter": 1000
+    }
+  },
+  "final_configs": {
+    "ols": {},
+    "ridge": {
+      "alpha": 10.0
+    },
+    "poly_ridge": {
+      "degree": 3,
+      "alpha": 1.0
+    },
+    "logistic": {
+      "penalty": "l2",
+      "C": 10.0
+    },
+    "perceptron": {
+      "epochs": 10
+    },
+    "linear_svm": {
+      "C": 1.0
+    },
+    "poly_svm": {
+      "degree": 4,
+      "C": 1.0,
+      "coef0": 1.0
+    },
+    "rbf_svm": {
+      "C": 10.0,
+      "gamma": 0.1
+    },
+    "mlp_simple": {
+      "layers": [
+        16
+      ],
+      "lr": 0.01,
+      "alpha": 0.1,
+      "batch_size": "auto",
+      "max_iter": 1000
+    },
+    "mlp_medium": {
+      "layers": [
+        64,
+        64
+      ],
+      "lr": 0.01,
+      "alpha": 0.1,
+      "batch_size": "auto",
+      "max_iter": 1000
+    },
+    "mlp_deep": {
+      "layers": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "lr": 0.01,
+      "alpha": 0.1,
+      "batch_size": "auto",
+      "max_iter": 1000
+    }
+  },
+  "test_rows_read": false
+}

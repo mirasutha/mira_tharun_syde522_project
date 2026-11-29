@@ -17,5 +17,6 @@ Additional focused exploration (separate from the original phases):
 - Create the local environment with: python3 -m venv .venv522 && .venv522/bin/python -m pip install -r requirements-exploration522.txt
 - Run: .venv522/bin/python code/explore522.py --stage all --repeats 20 --workers 10 --max-hours 8
 - Exploration logs are under logs/exploration522/; generated summaries and records are under results/, and figures are under figures/.
-- New outputs use exploration522 names and do not replace existing result or figure files. The original scripts' legacy hardcoded paths are unchanged.
+- Experiment records use exploration522 names and preserve the original result files. Report figures are regenerated from saved data; `code/plot_highcap_learning_curve.py` updates figures 10--12, and the completed repeated runner generates figures 13--14. The original scripts' legacy hardcoded paths are unchanged.
+- The final paired validation repeats are in code/repeat522.py. They use five shared stratified 12,000/4,000 splits, repeat the original seven training sizes and locked model configurations, and never read the held-out rows. Launch with: .venv522/bin/python code/repeat522.py --repeats 5 --workers 6. Records/summary are written incrementally to results/exploration522_repeat522_*; the two repeated-analysis figures are written as figures/fig13_training_size_repeated.pdf and figures/fig14_locked_models_repeated.pdf when all MLP fits converge.
 - Local virtual environments (.venv/ and .venv522/), downloaded data, and LaTeX auxiliary files are ignored by git.

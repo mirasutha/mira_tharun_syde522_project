@@ -1,0 +1,807 @@
+{
+  "status": "complete",
+  "protocol": "Five shared stratified 12,000/4,000 splits of the 16,000-row training pool.",
+  "held_out_test_rows_read": false,
+  "configurations_retuned": false,
+  "mlp_max_iter": 1000,
+  "training_pool_sha256": "6626e97257f8033d5de3cef75cabc1886d083467a1c2f4b0793bf624cf946b11",
+  "n_splits": 5,
+  "seed": 522,
+  "expected_fits": 210,
+  "completed_fits": 210,
+  "capped_mlp_fits": 0,
+  "all_mlp_converged": true,
+  "wall_seconds": 123.4158192020841,
+  "learning_curve": [
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 250,
+      "n_splits": 5,
+      "mean_accuracy": 0.6326,
+      "sd_accuracy": 0.02135459552414891,
+      "ci95_t_low": 0.606084767541461,
+      "ci95_t_high": 0.6591152324585391,
+      "split_accuracies": [
+        0.654,
+        0.597,
+        0.6395,
+        0.63275,
+        0.63975
+      ]
+    },
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 500,
+      "n_splits": 5,
+      "mean_accuracy": 0.6813,
+      "sd_accuracy": 0.013149857413675643,
+      "ci95_t_low": 0.664972295467926,
+      "ci95_t_high": 0.697627704532074,
+      "split_accuracies": [
+        0.7005,
+        0.6665,
+        0.67225,
+        0.68125,
+        0.686
+      ]
+    },
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 1000,
+      "n_splits": 5,
+      "mean_accuracy": 0.72895,
+      "sd_accuracy": 0.011912965625737354,
+      "ci95_t_low": 0.7141580994706829,
+      "ci95_t_high": 0.7437419005293171,
+      "split_accuracies": [
+        0.74275,
+        0.72175,
+        0.7135,
+        0.7285,
+        0.73825
+      ]
+    },
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 2000,
+      "n_splits": 5,
+      "mean_accuracy": 0.7545,
+      "sd_accuracy": 0.006018201558605367,
+      "ci95_t_low": 0.7470274157907458,
+      "ci95_t_high": 0.7619725842092541,
+      "split_accuracies": [
+        0.754,
+        0.746,
+        0.75475,
+        0.75475,
+        0.763
+      ]
+    },
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 4000,
+      "n_splits": 5,
+      "mean_accuracy": 0.7645,
+      "sd_accuracy": 0.0038527587518556276,
+      "ci95_t_low": 0.7597161681640563,
+      "ci95_t_high": 0.7692838318359436,
+      "split_accuracies": [
+        0.764,
+        0.762,
+        0.76975,
+        0.76675,
+        0.76
+      ]
+    },
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 8000,
+      "n_splits": 5,
+      "mean_accuracy": 0.77185,
+      "sd_accuracy": 0.002440542972373173,
+      "ci95_t_low": 0.768819665655135,
+      "ci95_t_high": 0.774880334344865,
+      "split_accuracies": [
+        0.775,
+        0.7715,
+        0.77275,
+        0.77175,
+        0.76825
+      ]
+    },
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.7734500000000001,
+      "sd_accuracy": 0.003327912258458742,
+      "ci95_t_low": 0.7693178511594909,
+      "ci95_t_high": 0.7775821488405092,
+      "split_accuracies": [
+        0.7735,
+        0.7735,
+        0.7765,
+        0.77575,
+        0.768
+      ]
+    },
+    {
+      "model": "mlp_curve",
+      "display_name": "MLP 64\u201364 (training-size setting)",
+      "train_size": 250,
+      "n_splits": 5,
+      "mean_accuracy": 0.6452,
+      "sd_accuracy": 0.0239128626475376,
+      "ci95_t_low": 0.615508259356561,
+      "ci95_t_high": 0.674891740643439,
+      "split_accuracies": [
+        0.66675,
+        0.60475,
+        0.64525,
+        0.65675,
+        0.6525
+      ]
+    },
+    {
+      "model": "mlp_curve",
+      "display_name": "MLP 64\u201364 (training-size setting)",
+      "train_size": 500,
+      "n_splits": 5,
+      "mean_accuracy": 0.7271500000000001,
+      "sd_accuracy": 0.01567103219319007,
+      "ci95_t_low": 0.7076918435110238,
+      "ci95_t_high": 0.7466081564889764,
+      "split_accuracies": [
+        0.72925,
+        0.70025,
+        0.7315,
+        0.73375,
+        0.741
+      ]
+    },
+    {
+      "model": "mlp_curve",
+      "display_name": "MLP 64\u201364 (training-size setting)",
+      "train_size": 1000,
+      "n_splits": 5,
+      "mean_accuracy": 0.7993500000000001,
+      "sd_accuracy": 0.009968074036643182,
+      "ci95_t_low": 0.7869730013372706,
+      "ci95_t_high": 0.8117269986627297,
+      "split_accuracies": [
+        0.804,
+        0.7895,
+        0.7915,
+        0.79775,
+        0.814
+      ]
+    },
+    {
+      "model": "mlp_curve",
+      "display_name": "MLP 64\u201364 (training-size setting)",
+      "train_size": 2000,
+      "n_splits": 5,
+      "mean_accuracy": 0.8551500000000001,
+      "sd_accuracy": 0.0067929191074235454,
+      "ci95_t_low": 0.8467154769016018,
+      "ci95_t_high": 0.8635845230983984,
+      "split_accuracies": [
+        0.85725,
+        0.852,
+        0.86225,
+        0.845,
+        0.85925
+      ]
+    },
+    {
+      "model": "mlp_curve",
+      "display_name": "MLP 64\u201364 (training-size setting)",
+      "train_size": 4000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9063000000000001,
+      "sd_accuracy": 0.004273464636568289,
+      "ci95_t_low": 0.9009937928131763,
+      "ci95_t_high": 0.911606207186824,
+      "split_accuracies": [
+        0.91025,
+        0.9095,
+        0.90275,
+        0.90075,
+        0.90825
+      ]
+    },
+    {
+      "model": "mlp_curve",
+      "display_name": "MLP 64\u201364 (training-size setting)",
+      "train_size": 8000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9341000000000002,
+      "sd_accuracy": 0.0021837467801922575,
+      "ci95_t_low": 0.931388520241842,
+      "ci95_t_high": 0.9368114797581583,
+      "split_accuracies": [
+        0.93125,
+        0.93625,
+        0.9345,
+        0.9325,
+        0.936
+      ]
+    },
+    {
+      "model": "mlp_curve",
+      "display_name": "MLP 64\u201364 (training-size setting)",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9455,
+      "sd_accuracy": 0.0020916500663351973,
+      "ci95_t_low": 0.942902873415791,
+      "ci95_t_high": 0.948097126584209,
+      "split_accuracies": [
+        0.9435,
+        0.947,
+        0.9475,
+        0.943,
+        0.9465
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 250,
+      "n_splits": 5,
+      "mean_accuracy": 0.5631,
+      "sd_accuracy": 0.016897300080190334,
+      "ci95_t_low": 0.542119230823582,
+      "ci95_t_high": 0.584080769176418,
+      "split_accuracies": [
+        0.57475,
+        0.5435,
+        0.5765,
+        0.575,
+        0.54575
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 500,
+      "n_splits": 5,
+      "mean_accuracy": 0.65675,
+      "sd_accuracy": 0.025178736068357372,
+      "ci95_t_low": 0.625486469903646,
+      "ci95_t_high": 0.6880135300963539,
+      "split_accuracies": [
+        0.66075,
+        0.613,
+        0.674,
+        0.67325,
+        0.66275
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 1000,
+      "n_splits": 5,
+      "mean_accuracy": 0.7754,
+      "sd_accuracy": 0.007292119033586882,
+      "ci95_t_low": 0.7663456383253787,
+      "ci95_t_high": 0.7844543616746212,
+      "split_accuracies": [
+        0.7665,
+        0.77525,
+        0.78525,
+        0.77075,
+        0.77925
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 2000,
+      "n_splits": 5,
+      "mean_accuracy": 0.8651500000000001,
+      "sd_accuracy": 0.0033754629312140283,
+      "ci95_t_low": 0.8609588092010403,
+      "ci95_t_high": 0.8693411907989599,
+      "split_accuracies": [
+        0.8615,
+        0.8635,
+        0.86875,
+        0.86325,
+        0.86875
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 4000,
+      "n_splits": 5,
+      "mean_accuracy": 0.909,
+      "sd_accuracy": 0.003264391214300125,
+      "ci95_t_low": 0.9049467229531509,
+      "ci95_t_high": 0.9130532770468491,
+      "split_accuracies": [
+        0.908,
+        0.904,
+        0.91025,
+        0.91275,
+        0.91
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 8000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9271,
+      "sd_accuracy": 0.003978850336466526,
+      "ci95_t_low": 0.9221596047829687,
+      "ci95_t_high": 0.9320403952170314,
+      "split_accuracies": [
+        0.9285,
+        0.921,
+        0.92825,
+        0.93175,
+        0.926
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9316000000000001,
+      "sd_accuracy": 0.0021109831832584348,
+      "ci95_t_low": 0.9289788681805345,
+      "ci95_t_high": 0.9342211318194656,
+      "split_accuracies": [
+        0.93275,
+        0.928,
+        0.9315,
+        0.9325,
+        0.93325
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 250,
+      "n_splits": 5,
+      "mean_accuracy": 0.6425000000000001,
+      "sd_accuracy": 0.01216295605517015,
+      "ci95_t_low": 0.6273976953545608,
+      "ci95_t_high": 0.6576023046454393,
+      "split_accuracies": [
+        0.64475,
+        0.62525,
+        0.6435,
+        0.65925,
+        0.63975
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 500,
+      "n_splits": 5,
+      "mean_accuracy": 0.7474999999999999,
+      "sd_accuracy": 0.012738965813597273,
+      "ci95_t_low": 0.7316824847749076,
+      "ci95_t_high": 0.7633175152250923,
+      "split_accuracies": [
+        0.7615,
+        0.72725,
+        0.7495,
+        0.7535,
+        0.74575
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 1000,
+      "n_splits": 5,
+      "mean_accuracy": 0.82975,
+      "sd_accuracy": 0.0026100766272276373,
+      "ci95_t_low": 0.8265091618194184,
+      "ci95_t_high": 0.8329908381805816,
+      "split_accuracies": [
+        0.8325,
+        0.8265,
+        0.8315,
+        0.83075,
+        0.8275
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 2000,
+      "n_splits": 5,
+      "mean_accuracy": 0.8880999999999999,
+      "sd_accuracy": 0.0031454331975103106,
+      "ci95_t_low": 0.8841944288398964,
+      "ci95_t_high": 0.8920055711601034,
+      "split_accuracies": [
+        0.89025,
+        0.8865,
+        0.885,
+        0.88625,
+        0.8925
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 4000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9324999999999999,
+      "sd_accuracy": 0.002215005643333685,
+      "ci95_t_low": 0.9297497072368542,
+      "ci95_t_high": 0.9352502927631455,
+      "split_accuracies": [
+        0.93425,
+        0.92975,
+        0.9335,
+        0.9305,
+        0.9345
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 8000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9577,
+      "sd_accuracy": 0.0023345235059857336,
+      "ci95_t_low": 0.9548013062096571,
+      "ci95_t_high": 0.9605986937903429,
+      "split_accuracies": [
+        0.9545,
+        0.958,
+        0.958,
+        0.957,
+        0.961
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9679,
+      "sd_accuracy": 0.004299709292498705,
+      "ci95_t_low": 0.9625612057687621,
+      "ci95_t_high": 0.9732387942312378,
+      "split_accuracies": [
+        0.96425,
+        0.9665,
+        0.96775,
+        0.96575,
+        0.97525
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 250,
+      "n_splits": 5,
+      "mean_accuracy": 0.49985,
+      "sd_accuracy": 0.032725467911093334,
+      "ci95_t_low": 0.4592159646704228,
+      "ci95_t_high": 0.5404840353295772,
+      "split_accuracies": [
+        0.53375,
+        0.46925,
+        0.4605,
+        0.51775,
+        0.518
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 500,
+      "n_splits": 5,
+      "mean_accuracy": 0.52405,
+      "sd_accuracy": 0.01896328689863652,
+      "ci95_t_low": 0.5005039693703539,
+      "ci95_t_high": 0.5475960306296461,
+      "split_accuracies": [
+        0.54225,
+        0.50875,
+        0.499,
+        0.53475,
+        0.5355
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 1000,
+      "n_splits": 5,
+      "mean_accuracy": 0.5412999999999999,
+      "sd_accuracy": 0.007888678596571174,
+      "ci95_t_low": 0.5315049117932369,
+      "ci95_t_high": 0.5510950882067629,
+      "split_accuracies": [
+        0.5515,
+        0.53625,
+        0.5385,
+        0.53275,
+        0.5475
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 2000,
+      "n_splits": 5,
+      "mean_accuracy": 0.5465,
+      "sd_accuracy": 0.004911720676097143,
+      "ci95_t_low": 0.540401293267257,
+      "ci95_t_high": 0.5525987067327429,
+      "split_accuracies": [
+        0.552,
+        0.54875,
+        0.54325,
+        0.53975,
+        0.54875
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 4000,
+      "n_splits": 5,
+      "mean_accuracy": 0.5498,
+      "sd_accuracy": 0.004021038423094212,
+      "ci95_t_low": 0.5448072213546499,
+      "ci95_t_high": 0.55479277864535,
+      "split_accuracies": [
+        0.5545,
+        0.5475,
+        0.5505,
+        0.54425,
+        0.55225
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 8000,
+      "n_splits": 5,
+      "mean_accuracy": 0.554,
+      "sd_accuracy": 0.005771698190307593,
+      "ci95_t_low": 0.5468334901485973,
+      "ci95_t_high": 0.5611665098514028,
+      "split_accuracies": [
+        0.551,
+        0.55075,
+        0.54975,
+        0.56375,
+        0.55475
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.55615,
+      "sd_accuracy": 0.005191940870233416,
+      "ci95_t_low": 0.5497033539406284,
+      "ci95_t_high": 0.5625966460593717,
+      "split_accuracies": [
+        0.56125,
+        0.55075,
+        0.5565,
+        0.56125,
+        0.551
+      ]
+    }
+  ],
+  "final_validation": [
+    {
+      "model": "linear_svm",
+      "display_name": "Linear SVM",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.8533999999999999,
+      "sd_accuracy": 0.006086871117413274,
+      "ci95_t_low": 0.8458421512718015,
+      "ci95_t_high": 0.8609578487281984,
+      "split_accuracies": [
+        0.8485,
+        0.86275,
+        0.85625,
+        0.84875,
+        0.85075
+      ]
+    },
+    {
+      "model": "logistic",
+      "display_name": "Logistic regression",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.7734500000000001,
+      "sd_accuracy": 0.003327912258458742,
+      "ci95_t_low": 0.7693178511594909,
+      "ci95_t_high": 0.7775821488405092,
+      "split_accuracies": [
+        0.7735,
+        0.7735,
+        0.7765,
+        0.77575,
+        0.768
+      ]
+    },
+    {
+      "model": "mlp_deep",
+      "display_name": "MLP deep",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9406000000000001,
+      "sd_accuracy": 0.004577799689807308,
+      "ci95_t_low": 0.934915910934178,
+      "ci95_t_high": 0.9462840890658222,
+      "split_accuracies": [
+        0.94375,
+        0.9465,
+        0.937,
+        0.94025,
+        0.9355
+      ]
+    },
+    {
+      "model": "mlp_medium",
+      "display_name": "MLP medium",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9432499999999999,
+      "sd_accuracy": 0.0035575623676894386,
+      "ci95_t_low": 0.9388327028866754,
+      "ci95_t_high": 0.9476672971133244,
+      "split_accuracies": [
+        0.944,
+        0.93875,
+        0.9485,
+        0.94325,
+        0.94175
+      ]
+    },
+    {
+      "model": "mlp_simple",
+      "display_name": "MLP simple",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.8501000000000001,
+      "sd_accuracy": 0.0068797710717726735,
+      "ci95_t_low": 0.8415576359442962,
+      "ci95_t_high": 0.8586423640557039,
+      "split_accuracies": [
+        0.8465,
+        0.85275,
+        0.8425,
+        0.84825,
+        0.8605
+      ]
+    },
+    {
+      "model": "ols",
+      "display_name": "OLS linear regression",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.5561499999999999,
+      "sd_accuracy": 0.005386905419626391,
+      "ci95_t_low": 0.5494612734787211,
+      "ci95_t_high": 0.5628387265212788,
+      "split_accuracies": [
+        0.56125,
+        0.5505,
+        0.55675,
+        0.5615,
+        0.55075
+      ]
+    },
+    {
+      "model": "perceptron",
+      "display_name": "Perceptron",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.5101500000000001,
+      "sd_accuracy": 0.021878642553869742,
+      "ci95_t_low": 0.4829840772112911,
+      "ci95_t_high": 0.5373159227887091,
+      "split_accuracies": [
+        0.51275,
+        0.51075,
+        0.50075,
+        0.48325,
+        0.54325
+      ]
+    },
+    {
+      "model": "poly_ridge",
+      "display_name": "Polynomial ridge (degree 3)",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9316000000000001,
+      "sd_accuracy": 0.0021109831832584348,
+      "ci95_t_low": 0.9289788681805345,
+      "ci95_t_high": 0.9342211318194656,
+      "split_accuracies": [
+        0.93275,
+        0.928,
+        0.9315,
+        0.9325,
+        0.93325
+      ]
+    },
+    {
+      "model": "poly_svm",
+      "display_name": "Polynomial SVM (degree 4)",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.958,
+      "sd_accuracy": 0.00285043856274786,
+      "ci95_t_low": 0.9544607130575442,
+      "ci95_t_high": 0.9615392869424557,
+      "split_accuracies": [
+        0.95675,
+        0.96125,
+        0.9565,
+        0.95475,
+        0.96075
+      ]
+    },
+    {
+      "model": "rbf_svm",
+      "display_name": "RBF SVM",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.9679,
+      "sd_accuracy": 0.004299709292498705,
+      "ci95_t_low": 0.9625612057687621,
+      "ci95_t_high": 0.9732387942312378,
+      "split_accuracies": [
+        0.96425,
+        0.9665,
+        0.96775,
+        0.96575,
+        0.97525
+      ]
+    },
+    {
+      "model": "ridge",
+      "display_name": "Ridge regression",
+      "train_size": 12000,
+      "n_splits": 5,
+      "mean_accuracy": 0.55615,
+      "sd_accuracy": 0.005191940870233416,
+      "ci95_t_low": 0.5497033539406284,
+      "ci95_t_high": 0.5625966460593717,
+      "split_accuracies": [
+        0.56125,
+        0.55075,
+        0.5565,
+        0.56125,
+        0.551
+      ]
+    }
+  ],
+  "notes": [
+    "Learning-size settings match the original Phase E; only the split repetitions and MLP iteration ceiling changed.",
+    "All feature transformations and scalers are fitted using each fit's training subset only.",
+    "Intervals describe variability across five paired validation splits, not held-out test uncertainty.",
+    "Split trials reuse portions of the same training pool and are descriptive rather than independent samples."
+  ]
+}
