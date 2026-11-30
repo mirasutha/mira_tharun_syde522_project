@@ -15,8 +15,8 @@ plt.rcParams.update({
     "font.size": 9,
     "axes.titlesize": 9,
     "axes.labelsize": 9,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
+    "xtick.labelsize": 9,
+    "ytick.labelsize": 9,
     "legend.fontsize": 8,
 })
 
@@ -147,6 +147,17 @@ def plot_converged_exploration() -> None:
     ax2.set_ylabel("Fit time (s)", color="tab:red")
     ax.set_title("Polynomial ridge complexity")
 
+    # Keep labels readable when the four-panel figure is placed at IEEE
+    # two-column width; matplotlib's default ticks are smaller than the text.
+    for ax in axes.flat:
+        ax.title.set_size(10)
+        ax.xaxis.label.set_size(10)
+        ax.yaxis.label.set_size(10)
+        ax.tick_params(axis="both", labelsize=9)
+    for colorbar_ax in fig.axes[4:]:
+        colorbar_ax.tick_params(axis="both", labelsize=9)
+        colorbar_ax.yaxis.label.set_size(10)
+
     fig.tight_layout(pad=0.5)
     fig.savefig(FIGURES / "fig12_converged_exploration.pdf")
     plt.close(fig)
@@ -180,7 +191,6 @@ def plot_converged_feature_importance() -> None:
                 label=family)
     ax.set_yticks(y, order)
     ax.set_xlabel("Validation accuracy drop after feature permutation (mean and 95% t CI)")
-    ax.set_title("Validation permutation importance")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout(pad=0.4)
     fig.savefig(FIGURES / "fig11_features_converged.pdf")

@@ -1,6 +1,6 @@
 # Current Progress: SYDE 522 Letter Recognition Report
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 
 ## Project objective
 
@@ -16,14 +16,22 @@ The study retains the UCI Letter Recognition dataset, its original model familie
 - The paper identifies the task, data source, all 16 features and target, split/scaling protocol, model families and varied parameters, results, and limitations.
 - The main text covers final test performance, nonlinearity, parameter interactions, MLP capacity, polynomial complexity, the higher-cap training-size curve, the 150-epoch-cap comparison, feature reliance, per-letter errors, duplicate overlap, and computational cost.
 - The cap effect is discussed in one focused paragraph. Other analyses use higher-cap results when those runs were performed; settings that converged before the old cap remain valid unchanged.
-- The appendix contains complexity/timing results, feature-importance analysis, a complete per-letter precision/recall/F1 table for four representative models, and a hyperparameter-sweep summary. Each appendix component is cited in the paper. The appendix and IEEE-generated References heading begin on separate pages.
+- The appendix contains complexity/timing results, feature-importance analysis, a complete per-letter precision/recall/F1 table for four representative models, repeated-validation results, locked configurations, and a hyperparameter-sweep summary. Each appendix component is cited in the paper. The appendix and IEEE-generated References heading begin on separate pages.
 - `table2.tex` reports locked-test accuracy, test-example bootstrap intervals, seed standard deviations and run counts, macro-F1, and no-overlap accuracy. Single-run deterministic fits are shown as `n=1`; bootstrap intervals are not presented as training-run variability.
 - The focused plotting script is `code/plot_highcap_learning_curve.py`. It regenerates `figures/fig10_training_size_highcap.pdf`, `figures/fig11_features_converged.pdf`, and `figures/fig12_converged_exploration.pdf` from saved results; it does not fit models.
 - `README.txt`'s report-format line was changed to describe IEEE conference format.
 - The current compiled `paper.pdf` is 10 pages: 6 pages of main body, 3 pages of appendix, and 1 references page. It compiled twice with the installed `IEEEtran.cls`; the appendix and references start on separate pages.
+- Figure source blocks follow their first discussion in the main text; IEEE's two-column float rules determine the final page-top placement. The feature-importance plot is a main-text figure and is explained again in Appendix B.
+- Fig. 2 uses larger labels and tick text for readability at two-column width. The locked-settings table includes the fixed training-size MLP setting and polynomial-SVM `gamma=scale=1/16`; the dataset section states class-index encoding and each classifier's multiclass strategy.
+- IEEE references are balanced across two columns and begin on their own page. The remaining lower-page whitespace reflects the required separate references page and the concise reference list.
 - The report now uses the completed five-split high-cap run for all five training-size curves and all 11 locked validation configurations. Main figures show 95% t intervals where repeated results support them; broad joint grids remain clearly labeled as single-split screening.
 
 ## Changes since the previous push
+
+- Refined the paper into a self-contained report: removed revision-log wording, placed figures directly after their first discussion in the source, and kept the feature-importance figure with the main-text analysis it supports.
+- Improved the four-panel exploration figure's readability by enlarging axis titles, labels, ticks, and colorbar text; regenerated the feature-importance and exploration figures and rebuilt `paper.pdf`.
+- Added the classifier target-encoding description, the training-size MLP configuration and polynomial-SVM gamma value to the locked-settings table, and the deterministic-fit note to the held-out test table caption.
+- Balanced the IEEE references into two columns on the required separate page. No model training or new experiments were run during these formatting and report edits.
 
 - Added `code/repeat522.py` and `tests/test_repeat522.py` for the final repeated validation protocol. The completed run used five shared stratified splits of the original 16,000-row training pool, retained the locked configurations, applied a 1,000-epoch MLP ceiling, and did not read held-out test rows.
 - The runner's test file is included for reproducibility; it was not executed during this report update.
