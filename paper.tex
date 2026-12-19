@@ -116,14 +116,14 @@ Figure~\ref{fig:size} shows five validation curves across seven training sizes, 
   \label{fig:size}
 \end{figure}
 
-The model ranking changes with sample size: at 250 examples, MLP and RBF means are 64.5\% and 64.3\% respectively, whereas at 12,000, RBF leads MLP by 2.2 points (96.8\% versus 94.6\%). Polynomial ridge reaches 93.2\% at 12,000, while raw-feature ridge reaches 55.6\%.
+The model ranking changes with sample size: at 250 examples, MLP and RBF means are 64.5\% and 64.3\% respectively, whereas at 12,000, RBF leads MLP by 2.2 points (96.8\% versus 94.6\%). Polynomial ridge reaches 96.3\% at 12,000, while raw-feature ridge reaches 55.6\%.
 
 The 150-epoch ceiling affected some MLP settings but not all. Across five paired validation splits, the 64--64 MLP at learning rate $10^{-4}$ and L2 $10^{-4}$ averaged 87.8\% at 150 epochs and 94.7\% after convergence. Two runs required 1,196 and 1,337 epochs, respectively, and the mean paired gain was 6.93 points. A simple-MLP test run showed no mean accuracy change from 150 to 1,000 epochs. These results show how a compute limit can cap performance for slow-learning configurations, while increasing the ceiling has no gain for a setting that has already converged.
 
 \subsection{Feature use and test errors}
-Validation permutation importance averaged over five splits ranks edge and second-moment features highly for the RBF SVM, degree-three polynomial ridge, and medium MLP (Figure~\ref{fig:features}, Appendix~\ref{app:features}). On the held-out set, exact feature overlap is associated with higher accuracy: the RBF SVM scores 100.0\% on 380 overlapping examples and 97.1\% on 3,620 non-overlapping examples. At the full-pool headline fit, degree-four ridge reaches 96.08\% on non-overlapping examples and the deep MLP 95.73\%. Table~\ref{tab:perletter} shows H has the lowest F1 for all four representative models (logistic regression, degree-three ridge, RBF SVM, and deep MLP with $\eta=0.01$). The largest RBF-SVM confusions are I$\to$J (6), H$\to$D (5), and P$\to$F (5).
+Validation permutation importance averaged over five splits ranks edge and second-moment features highly for the RBF SVM, degree-four polynomial ridge, and medium MLP (Figure~\ref{fig:features}, Appendix~\ref{app:features}). On the held-out set, exact feature overlap is associated with higher accuracy: the RBF SVM scores 100.0\% on 380 overlapping examples and 97.1\% on 3,620 non-overlapping examples. At the full-pool headline fit, degree-four ridge reaches 96.08\% on non-overlapping examples and the deep MLP 95.73\%. Table~\ref{tab:perletter} shows H has the lowest F1 for all four representative models (logistic regression, degree-four ridge, RBF SVM, and deep MLP with $\eta=0.01$). The largest RBF-SVM confusions are I$\to$J (6), H$\to$D (5), and P$\to$F (5).
 
-The mean permutation drop for $y$-edge is largest in all three model families (0.266 for RBF SVM, 0.293 for polynomial ridge, 0.344 for MLP). $x$-edge and $x2bar$ also rank highly. Polynomial ridge additionally relies on ``onpix.'' Logistic accuracy is 95.5\% on overlapping examples and 75.4\% on non-overlapping examples, whereas differences are 2.9 points for RBF SVM and 4.9 for deep MLP.
+The mean permutation drop for $y$-edge is largest in all three model families (0.266 for RBF SVM, 0.342 for polynomial ridge, 0.344 for MLP). $x$-edge and $x2bar$ also rank highly. Polynomial ridge additionally relies on ``onpix.'' Logistic accuracy is 95.5\% on overlapping examples and 75.4\% on non-overlapping examples, whereas differences are 2.9 points for RBF SVM and 4.9 for deep MLP.
 
 \subsection{Efficiency and interpretation}
 Polynomial ridge accuracy rises from 55.62\% with 16 features to 80.06\% with 152, 93.16\% with 968, and 96.31\% with 4,844 (Table~\ref{tab:ridgecomplexity}). From degree three to four, fit time rises from $0.46\pm0.02$ to $6.12\pm0.13$ seconds and prediction time from 13.5 to 69.0 ms per 1,000 examples, for a 3.15-point validation gain. In the 12,000-example timing comparison, the RBF SVM uses 5,881 support vectors and the 64--64 MLP has 6,938 trainable parameters. Their measured fit times are $1.023\pm0.011$ and $4.63\pm0.92$ seconds, respectively, while prediction times are $1.045\pm0.012$ seconds for the SVM and $0.00279\pm0.00002$ seconds for the MLP. Under this procedure, MLP fitting is about 4.5 times slower, but its prediction is about 375 times faster. Table~\ref{tab:ridgecomplexity} gives the degree-specific ridge measurements; Table~\ref{tab:complexity} compares cross-family timing. Overall, nonlinearity explains substantial gains, while added depth and compute are not universally beneficial.
@@ -170,7 +170,7 @@ Degree & $\alpha$ & Features & Parameters & Val. acc. [95\% CI] (\%) & Fit (s); 
 \end{table}
 
 \section{Degree-four ridge and repeated test evidence}\label{app:ridge}
-The full ridge sweep shows that the selected regularization strength depends on degree: $\alpha=1$ for degrees one and three, $0.1$ for degree two, and $10$ for degree four. At degree four, $\alpha=10$ and $30$ are practically tied across 20 shared validation splits (96.37\% and 96.34\%; paired difference $0.04\pm0.07$ points, with each winning ten splits). Accuracy declines as stronger regularization suppresses the expanded representation: degree-four ridge falls from 96.3\% at $\alpha=10$ to 87.7\% at $\alpha=10^4$. Figure~\ref{fig:ridgesweep} shows the five-split mean response across the screened penalty values. The degree-four learning curve and its five-split intervals are shown in Figure~\ref{fig:ridgecurve}.
+The full ridge sweep shows that the selected regularization strength depends on degree: $\alpha=1$ for degrees one and three, $0.1$ for degree two, and $10$ for degree four. At degree four, $\alpha=10$ and $30$ are practically tied across 20 shared validation splits (96.37\% and 96.34\%; paired difference $0.04\pm0.07$ points, with each winning ten splits). Accuracy declines as stronger regularization suppresses the expanded representation: degree-four ridge falls from 96.3\% at $\alpha=10$ to 87.7\% at $\alpha=10^4$. Figure~\ref{fig:ridgesweep} shows the five-split mean response across the screened penalty values.
 
 \begin{table}[H]
 \caption{Degree-four ridge validation comparison on 20 shared stratified 80/20 splits. Values are mean accuracy with 95\% t CI. Paired differences are in percentage points with 95\% intervals; win counts count splits on which the first listed model was more accurate.}
@@ -195,13 +195,6 @@ RBF SVM, $C=10,\gamma=0.1$ & $97.16\ [97.05,97.27]$ & RBF $-$ ridge: $0.79\pm0.1
   \includegraphics[width=0.92\textwidth]{figures/fig15_ridge_alpha_sweep.pdf}
   \caption{Degree-specific ridge validation response to the screened $\alpha$ values. Points show means across five stratified splits; selected-alpha points show 95\% t intervals, also listed in Table~\ref{tab:ridgecomplexity}. Other grid values are screening means.}
   \label{fig:ridgesweep}
-\end{figure*}
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.78\textwidth]{figures/fig16_ridge_degree4_training_size.pdf}
-  \caption{Degree-four ridge ($\alpha=10$) validation accuracy across seven training sizes. Points show means and bars show 95\% t intervals over five shared stratified splits; the validation set is fixed within each split.}
-  \label{fig:ridgecurve}
 \end{figure*}
 
 Appendix Table~\ref{tab:retest12} reports the post-selection test results across five shared 12,000-example training subsets. These repeated fits show the MLP learning-rate effect and the small difference between medium and deep architectures, while the headline comparison in Table~\ref{tab:final} uses models fitted on the complete 16,000-example training pool.
@@ -236,7 +229,7 @@ MLP, deep, $\eta=0.01$ & $93.83\ [93.02,94.64]$ & 93.83 & 93.27 \\
 
 \clearpage
 \section{Feature importance}\label{app:features}
-Figure~\ref{fig:features} shows validation permutation importance: the plotted value is the accuracy drop after shuffling a feature, averaged across five validation splits; error bars show 95\% t intervals across splits. The edge features \texttt{y-ege} and \texttt{x-ege}, and second-moment features \texttt{x2bar} and \texttt{y2bar}, rank highly across the representative model families.
+Figure~\ref{fig:features} shows validation permutation importance for the RBF SVM, degree-four polynomial ridge, and medium MLP: the plotted value is the accuracy drop after shuffling a feature, averaged across five validation splits; error bars show 95\% t intervals across splits. The edge features \texttt{y-ege} and \texttt{x-ege}, and second-moment features \texttt{x2bar} and \texttt{y2bar}, rank highly across the representative model families.
 
 \begin{figure}[H]
   \centering
@@ -247,7 +240,7 @@ Figure~\ref{fig:features} shows validation permutation importance: the plotted v
 
 \clearpage
 \section{Per-letter test results}\label{app:perletter}
-The table reports per-letter test precision, recall, and F1 for all 26 letters for four representative model settings: logistic regression, degree-three polynomial ridge, the RBF SVM, and the deep MLP at $\eta=0.01$. Metrics are computed from mean confusion counts across the available predictions; the stochastic deep MLP has five seeds, while the other listed models have one fit.
+The table reports per-letter test precision, recall, and F1 for all 26 letters for four representative model settings: logistic regression, degree-four polynomial ridge, the RBF SVM, and the deep MLP at $\eta=0.01$. Metrics are computed from mean confusion counts across the available predictions; the stochastic deep MLP has five seeds, while the other listed models have one fit.
 
 \begin{table}[H]
 \caption{Per-letter test precision (P), recall (R), and F1 for the specified representative settings.}
@@ -257,35 +250,35 @@ The table reports per-letter test precision, recall, and F1 for all 26 letters f
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}c*{4}{rrr}@{}}
 \toprule
-Letter & \multicolumn{3}{c}{Logistic regression} & \multicolumn{3}{c}{Polynomial ridge} & \multicolumn{3}{c}{RBF SVM} & \multicolumn{3}{c}{Deep MLP} \\
+Letter & \multicolumn{3}{c}{Logistic regression} & \multicolumn{3}{c}{Polynomial ridge, degree 4} & \multicolumn{3}{c}{RBF SVM} & \multicolumn{3}{c}{Deep MLP} \\
  & P & R & F1 & P & R & F1 & P & R & F1 & P & R & F1 \\
 \midrule
-A & 0.862 & 0.878 & 0.870 & 0.974 & 0.942 & 0.958 & 1.000 & 0.994 & 0.997 & 0.967 & 0.974 & 0.971 \\
-B & 0.686 & 0.772 & 0.727 & 0.872 & 0.949 & 0.908 & 0.918 & 0.985 & 0.950 & 0.923 & 0.956 & 0.939 \\
-C & 0.747 & 0.768 & 0.757 & 1.000 & 0.873 & 0.932 & 0.979 & 0.993 & 0.986 & 0.959 & 0.962 & 0.961 \\
-D & 0.746 & 0.844 & 0.792 & 0.836 & 0.976 & 0.901 & 0.921 & 0.976 & 0.948 & 0.941 & 0.966 & 0.953 \\
-E & 0.800 & 0.789 & 0.795 & 0.883 & 0.895 & 0.889 & 0.993 & 0.947 & 0.970 & 0.952 & 0.933 & 0.942 \\
-F & 0.752 & 0.810 & 0.780 & 0.936 & 0.961 & 0.948 & 0.961 & 0.961 & 0.961 & 0.931 & 0.966 & 0.948 \\
-G & 0.634 & 0.506 & 0.563 & 0.888 & 0.921 & 0.904 & 0.982 & 0.976 & 0.979 & 0.934 & 0.954 & 0.944 \\
-H & 0.589 & 0.483 & 0.531 & 0.942 & 0.755 & 0.838 & 0.921 & 0.921 & 0.921 & 0.926 & 0.885 & 0.905 \\
-I & 0.887 & 0.812 & 0.848 & 0.974 & 0.909 & 0.940 & 0.975 & 0.958 & 0.966 & 0.963 & 0.935 & 0.948 \\
-J & 0.833 & 0.811 & 0.822 & 0.972 & 0.926 & 0.948 & 0.947 & 0.966 & 0.957 & 0.909 & 0.972 & 0.939 \\
-K & 0.735 & 0.740 & 0.737 & 0.866 & 0.884 & 0.875 & 0.927 & 0.952 & 0.939 & 0.937 & 0.940 & 0.938 \\
-L & 0.794 & 0.783 & 0.788 & 0.986 & 0.879 & 0.929 & 0.987 & 0.949 & 0.968 & 0.970 & 0.944 & 0.957 \\
-M & 0.828 & 0.938 & 0.879 & 0.966 & 0.972 & 0.969 & 0.979 & 0.993 & 0.986 & 0.975 & 0.983 & 0.979 \\
-N & 0.870 & 0.843 & 0.856 & 0.968 & 0.904 & 0.935 & 1.000 & 0.958 & 0.978 & 0.958 & 0.936 & 0.947 \\
-O & 0.641 & 0.604 & 0.622 & 0.824 & 0.942 & 0.879 & 0.993 & 0.993 & 0.993 & 0.945 & 0.941 & 0.943 \\
-P & 0.895 & 0.762 & 0.823 & 0.987 & 0.911 & 0.947 & 0.976 & 0.958 & 0.967 & 0.962 & 0.940 & 0.951 \\
-Q & 0.704 & 0.708 & 0.706 & 0.940 & 0.929 & 0.934 & 1.000 & 0.976 & 0.988 & 0.982 & 0.950 & 0.966 \\
-R & 0.715 & 0.795 & 0.753 & 0.846 & 0.919 & 0.881 & 0.969 & 0.969 & 0.969 & 0.920 & 0.952 & 0.935 \\
-S & 0.611 & 0.565 & 0.587 & 0.958 & 0.981 & 0.969 & 0.982 & 0.994 & 0.988 & 0.963 & 0.968 & 0.965 \\
-T & 0.809 & 0.841 & 0.825 & 1.000 & 0.960 & 0.980 & 1.000 & 0.980 & 0.990 & 0.976 & 0.905 & 0.939 \\
-U & 0.864 & 0.869 & 0.866 & 0.988 & 0.952 & 0.970 & 0.994 & 0.988 & 0.991 & 0.974 & 0.965 & 0.970 \\
-V & 0.842 & 0.904 & 0.872 & 0.977 & 0.949 & 0.963 & 0.985 & 0.985 & 0.985 & 0.943 & 0.944 & 0.943 \\
-W & 0.862 & 0.899 & 0.880 & 0.951 & 0.971 & 0.961 & 0.986 & 0.993 & 0.989 & 0.965 & 0.978 & 0.971 \\
-X & 0.730 & 0.818 & 0.772 & 0.794 & 0.969 & 0.873 & 0.969 & 0.975 & 0.972 & 0.964 & 0.972 & 0.968 \\
-Y & 0.830 & 0.841 & 0.836 & 0.951 & 0.945 & 0.948 & 0.993 & 0.986 & 0.990 & 0.918 & 0.943 & 0.931 \\
-Z & 0.799 & 0.753 & 0.775 & 0.975 & 0.968 & 0.971 & 0.981 & 0.994 & 0.987 & 0.974 & 0.967 & 0.971 \\
+A & 0.862 & 0.878 & 0.870 & 0.994 & 1.000 & 0.997 & 1.000 & 0.994 & 0.997 & 0.967 & 0.974 & 0.971 \\
+B & 0.686 & 0.772 & 0.727 & 0.897 & 0.956 & 0.925 & 0.918 & 0.985 & 0.950 & 0.923 & 0.956 & 0.939 \\
+C & 0.747 & 0.768 & 0.757 & 0.985 & 0.951 & 0.968 & 0.979 & 0.993 & 0.986 & 0.959 & 0.962 & 0.961 \\
+D & 0.746 & 0.844 & 0.792 & 0.916 & 0.976 & 0.945 & 0.921 & 0.976 & 0.948 & 0.941 & 0.966 & 0.953 \\
+E & 0.800 & 0.789 & 0.795 & 0.961 & 0.967 & 0.964 & 0.993 & 0.947 & 0.970 & 0.952 & 0.933 & 0.942 \\
+F & 0.752 & 0.810 & 0.780 & 0.974 & 0.974 & 0.974 & 0.961 & 0.961 & 0.961 & 0.931 & 0.966 & 0.948 \\
+G & 0.634 & 0.506 & 0.563 & 0.957 & 0.957 & 0.957 & 0.982 & 0.976 & 0.979 & 0.934 & 0.954 & 0.944 \\
+H & 0.589 & 0.483 & 0.531 & 0.894 & 0.894 & 0.894 & 0.921 & 0.921 & 0.921 & 0.926 & 0.885 & 0.905 \\
+I & 0.887 & 0.812 & 0.848 & 0.981 & 0.958 & 0.969 & 0.975 & 0.958 & 0.966 & 0.963 & 0.935 & 0.948 \\
+J & 0.833 & 0.811 & 0.822 & 0.954 & 0.973 & 0.963 & 0.947 & 0.966 & 0.957 & 0.909 & 0.972 & 0.939 \\
+K & 0.735 & 0.740 & 0.737 & 0.924 & 0.918 & 0.921 & 0.927 & 0.952 & 0.939 & 0.937 & 0.940 & 0.938 \\
+L & 0.794 & 0.783 & 0.788 & 0.993 & 0.917 & 0.954 & 0.987 & 0.949 & 0.968 & 0.970 & 0.944 & 0.957 \\
+M & 0.828 & 0.938 & 0.879 & 1.000 & 0.986 & 0.993 & 0.979 & 0.993 & 0.986 & 0.975 & 0.983 & 0.979 \\
+N & 0.870 & 0.843 & 0.856 & 0.987 & 0.934 & 0.960 & 1.000 & 0.958 & 0.978 & 0.958 & 0.936 & 0.947 \\
+O & 0.641 & 0.604 & 0.622 & 0.932 & 0.978 & 0.954 & 0.993 & 0.993 & 0.993 & 0.945 & 0.941 & 0.943 \\
+P & 0.895 & 0.762 & 0.823 & 0.994 & 0.935 & 0.963 & 0.976 & 0.958 & 0.967 & 0.962 & 0.940 & 0.951 \\
+Q & 0.704 & 0.708 & 0.706 & 0.982 & 0.970 & 0.976 & 1.000 & 0.976 & 0.988 & 0.982 & 0.950 & 0.966 \\
+R & 0.715 & 0.795 & 0.753 & 0.912 & 0.963 & 0.937 & 0.969 & 0.969 & 0.969 & 0.920 & 0.952 & 0.935 \\
+S & 0.611 & 0.565 & 0.587 & 0.982 & 0.994 & 0.988 & 0.982 & 0.994 & 0.988 & 0.963 & 0.968 & 0.965 \\
+T & 0.809 & 0.841 & 0.825 & 0.993 & 0.987 & 0.990 & 1.000 & 0.980 & 0.990 & 0.976 & 0.905 & 0.939 \\
+U & 0.864 & 0.869 & 0.866 & 0.994 & 0.988 & 0.991 & 0.994 & 0.988 & 0.991 & 0.974 & 0.965 & 0.970 \\
+V & 0.842 & 0.904 & 0.872 & 0.985 & 0.971 & 0.978 & 0.985 & 0.985 & 0.985 & 0.943 & 0.944 & 0.943 \\
+W & 0.862 & 0.899 & 0.880 & 1.000 & 0.993 & 0.996 & 0.986 & 0.993 & 0.989 & 0.965 & 0.978 & 0.971 \\
+X & 0.730 & 0.818 & 0.772 & 0.911 & 0.969 & 0.939 & 0.969 & 0.975 & 0.972 & 0.964 & 0.972 & 0.968 \\
+Y & 0.830 & 0.841 & 0.836 & 0.993 & 0.979 & 0.986 & 0.993 & 0.986 & 0.990 & 0.918 & 0.943 & 0.931 \\
+Z & 0.799 & 0.753 & 0.775 & 1.000 & 0.994 & 0.997 & 0.981 & 0.994 & 0.987 & 0.974 & 0.967 & 0.971 \\
 \bottomrule
 \end{tabular}
 \end{table}

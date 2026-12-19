@@ -37,8 +37,8 @@ IMPORTANCE_CSV = RESULTS / f"{OUT}_permutation_importance.csv"
 FULL_PERLETTER_CSV = RESULTS / f"{OUT}_per_letter_full_pool.csv"
 REPEAT_PERLETTER_CSV = RESULTS / f"{OUT}_per_letter_five_splits.csv"
 TEST_SUMMARY = RESULTS / f"{OUT}_test_summary.json"
-CURVE_FIG = FIGURES / "fig17_degree4_ridge_learning_curve.pdf"
-IMPORTANCE_FIG = FIGURES / "fig18_degree4_permutation_importance.pdf"
+CURVE_FIG = FIGURES / "fig13_training_size_repeated.pdf"
+IMPORTANCE_FIG = FIGURES / "fig11_features_converged.pdf"
 
 DEGREE = 4
 ALPHA = 10.0
@@ -117,23 +117,35 @@ def summarize_curve(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return output
 
 
-def plot_curve(rows: list[dict[str, Any]]) -> None:
+def plot_curve(d4_rows: list[dict[str, Any]],
+               original_rows: list[dict[str, Any]]) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    sizes = np.asarray([r["train_size"] for r in rows])
-    means = np.asarray([r["mean_accuracy"] for r in rows])
-    lower = means - np.asarray([r["ci95_t_low"] for r in rows])
-    upper = np.asarray([r["ci95_t_high"] for r in rows]) - means
-    fig, ax = plt.subplots(figsize=(5.0, 3.2))
-    ax.errorbar(sizes, means, yerr=np.vstack((lower, upper)), marker="o", capsize=3)
+    plt.rcParams.update({"font.size": 12, "axes.labelsize": 12,
+                         "xtick.labelsize": 11, "ytick.labelsize": 11,
+                         "legend.fontsize": 10})
+    fig, ax = plt.subplots(figsize=(7.4, 4.8))
+    for model in repeated.CURVE_ORDER:
+        rows = (d4_rows if model == "poly_ridge" else
+                [r for r in original_rows if r["model"] == model])
+        rows = sorted(rows, key=lambda r: int(r["train_size"]))
+        means = np.asarray([float(r["mean_accuracy"]) for r in rows])
+        lower = np.asarray([float(r["ci95_t_low"]) for r in rows])
+        upper = np.asarray([float(r["ci95_t_high"]) for r in rows])
+        ax.errorbar([int(r["train_size"]) for r in rows], means,
+                    yerr=np.vstack((means - lower, upper - means)), marker="o",
+                    capsize=3, linewidth=1.5,
+                    label=("Polynomial ridge (degree 4)" if model == "poly_ridge"
+                           else repeated.DISPLAY_NAMES[model]))
     ax.set_xscale("log", base=2)
-    ax.set_xticks(sizes, [f"{n:,}" for n in sizes])
-    ax.set_xlabel("Training examples")
-    ax.set_ylabel("Validation accuracy")
-    ax.set_title("Degree-four polynomial ridge (five shared splits)")
+    ax.set_xticks(SIZES, [str(n) for n in SIZES])
+    ax.set_xlabel("training examples")
+    ax.set_ylabel("validation accuracy")
+    ax.set_ylim(0.45, 1.0)
     ax.grid(True, alpha=0.25)
+    ax.legend(fontsize=8, ncol=2)
     fig.tight_layout()
     fig.savefig(CURVE_FIG)
     plt.close(fig)
@@ -159,9 +171,10 @@ def plot_importance(d4_rows: list[dict[str, Any]], feature_names: list[str]) -> 
     import matplotlib.pyplot as plt
 
     values: dict[tuple[str, str], list[float]] = {}
+    d4_intervals: dict[tuple[str, str], tuple[float, float, float]] = {}
     for path, family_map in (
         (RESULTS / "exploration522_features.csv",
-         {"rbf_repeat": "RBF SVM", "poly_ridge": "Polynomial ridge, degree 3"}),
+         {"rbf_repeat": "RBF SVM"}),
         (RESULTS / "exploration522_mlp_longcap_features.csv",
          {"mlp_long_repeat": "MLP 64--64"}),
     ):
@@ -172,7 +185,9 @@ def plot_importance(d4_rows: list[dict[str, Any]], feature_names: list[str]) -> 
                     values.setdefault(key, []).append(float(row["importance_mean"]))
     for row in d4_rows:
         key = ("Polynomial ridge, degree 4", row["feature"])
-        values.setdefault(key, []).append(float(row["importance_mean"]))
+        d4_intervals[key] = (float(row["mean_accuracy_drop"]),
+                             float(row["ci95_t_low"]),
+                             float(row["ci95_t_high"]))
 
     # Match the earlier feature-comparison figure while substituting the new degree-four fit.
     families = ["RBF SVM", "Polynomial ridge, degree 4", "MLP 64--64"]
@@ -183,6 +198,10 @@ def plot_importance(d4_rows: list[dict[str, Any]], feature_names: list[str]) -> 
             if len(arr):
                 means[(family, feature)] = float(arr.mean())
                 cis[(family, feature)] = float(T975_DF4 * arr.std(ddof=1) / np.sqrt(len(arr)))
+            elif (family, feature) in d4_intervals:
+                mean, low, high = d4_intervals[(family, feature)]
+                means[(family, feature)] = mean
+                cis[(family, feature)] = max(mean - low, high - mean)
     ordered = sorted(feature_names,
                      key=lambda f: max(abs(means.get((fam, f), 0.0)) for fam in families))
     yloc = np.arange(len(ordered))
@@ -202,16 +221,30 @@ def plot_importance(d4_rows: list[dict[str, Any]], feature_names: list[str]) -> 
 
 
 def main() -> None:
+    if len(sys.argv) == 2 and sys.argv[1] == "--plots-only":
+        with CURVE_CSV.open() as stream:
+            d4_curve = list(csv.DictReader(stream))
+        with (RESULTS / "exploration522_repeat522_summary.csv").open() as stream:
+            original_curve = [r for r in csv.DictReader(stream)
+                              if r["analysis"] == "learning_curve"]
+        with IMPORTANCE_CSV.open() as stream:
+            d4_importance = list(csv.DictReader(stream))
+        plot_curve(d4_curve, original_curve)
+        plot_importance(d4_importance,
+                        [row["feature"] for row in d4_importance])
+        print(f"Updated integrated figures: {CURVE_FIG}, {IMPORTANCE_FIG}")
+        return
+
     for path in (MANIFEST, RECORDS, CURVE_CSV, IMPORTANCE_CSV,
                  FULL_PERLETTER_CSV, REPEAT_PERLETTER_CSV, TEST_SUMMARY,
-                 CURVE_FIG, IMPORTANCE_FIG):
+                 ):
         if path.exists():
             raise FileExistsError(f"Refusing to overwrite existing output: {path}")
 
     X, y, names = base.load_training_pool(DATA)
     classes = np.asarray(sorted(np.unique(y)))
     manifest = {
-        "protocol": "matched degree-three replacement analyses",
+        "protocol": "degree-four results replace degree-three in integrated feature-importance and learning-curve figures",
         "dataset": str(DATA), "training_rows_read_before_lock": len(y),
         "training_pool_sha256": digest_pool(X, y, names), "degree": DEGREE,
         "alpha": ALPHA, "feature_importance": {
@@ -269,8 +302,13 @@ def main() -> None:
     curve_summary = summarize_curve(curve_records)
     write_csv(CURVE_CSV, curve_summary)
     write_csv(IMPORTANCE_CSV, summarize_importance(importance_records, names))
-    plot_curve(curve_summary)
-    plot_importance(importance_records, names)
+    with (RESULTS / "exploration522_repeat522_summary.csv").open() as stream:
+        original_curve = [r for r in csv.DictReader(stream)
+                          if r["analysis"] == "learning_curve"]
+    plot_curve(curve_summary, original_curve)
+    with IMPORTANCE_CSV.open() as stream:
+        importance_summary = list(csv.DictReader(stream))
+    plot_importance(importance_summary, names)
 
     # Only now read the locked held-out test rows. No selection or tuning follows.
     print("Validation complete and configuration locked; beginning fixed-test per-letter analysis.", flush=True)
