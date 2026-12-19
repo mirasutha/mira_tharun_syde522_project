@@ -1,0 +1,36 @@
+{
+  "protocol": "matched degree-three replacement analyses",
+  "dataset": "/home/tganeshr/dev/522/mira_tharun_syde522_project/data/letter-recognition.csv",
+  "training_rows_read_before_lock": 16000,
+  "training_pool_sha256": "6626e97257f8033d5de3cef75cabc1886d083467a1c2f4b0793bf624cf946b11",
+  "degree": 4,
+  "alpha": 10.0,
+  "feature_importance": {
+    "protocol": "same five 80/20 stratified splits and three shuffles per feature as degree-three importance",
+    "seed": 522,
+    "splits": 5,
+    "permutations_per_feature_per_split": 3,
+    "test_rows_read": false
+  },
+  "learning_curve": {
+    "protocol": "same five shared stratified 12k/4k splits and seven nested sizes as repeat522",
+    "seed": 522,
+    "splits": 5,
+    "train_sizes": [
+      250,
+      500,
+      1000,
+      2000,
+      4000,
+      8000,
+      12000
+    ],
+    "test_rows_read": false
+  },
+  "test": {
+    "protocol": "locked post-selection fixed-test evaluation",
+    "full_pool_final_fit": true,
+    "five_shared_12k_subset_fits": true,
+    "test_used_for_tuning": false
+  }
+}

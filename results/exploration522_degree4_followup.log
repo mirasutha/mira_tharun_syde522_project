@@ -1,0 +1,25 @@
+Validation phase: degree-four permutation importance and training-size curve; test rows untouched.
+importance split 1/5: validation accuracy 0.9606
+importance split 2/5: validation accuracy 0.9631
+importance split 3/5: validation accuracy 0.9631
+importance split 4/5: validation accuracy 0.9653
+importance split 5/5: validation accuracy 0.9644
+learning curve split 1/5 complete
+learning curve split 2/5 complete
+learning curve split 3/5 complete
+learning curve split 4/5 complete
+learning curve split 5/5 complete
+Validation complete and configuration locked; beginning fixed-test per-letter analysis.
+fixed-test per-letter repeat 1/5: accuracy 0.9607
+fixed-test per-letter repeat 2/5: accuracy 0.9635
+fixed-test per-letter repeat 3/5: accuracy 0.9583
+fixed-test per-letter repeat 4/5: accuracy 0.9590
+fixed-test per-letter repeat 5/5: accuracy 0.9620
+Traceback (most recent call last):
+  File "/home/tganeshr/dev/522/mira_tharun_syde522_project/code/explore522_degree4_followup.py", line 348, in <module>
+    main()
+  File "/home/tganeshr/dev/522/mira_tharun_syde522_project/code/explore522_degree4_followup.py", line 342, in main
+    print(json.dumps({k: summary[k] for k in (
+  File "/home/tganeshr/dev/522/mira_tharun_syde522_project/code/explore522_degree4_followup.py", line 342, in <dictcomp>
+    print(json.dumps({k: summary[k] for k in (
+KeyError: 'full_pool_test_no_overlap_accuracy'

@@ -3,6 +3,9 @@
 % Use [preprint] to display author names/affiliations without camera-ready conference footer;
 % use [final] for camera-ready, or omit options for anonymized submission with line numbers.
 \usepackage[preprint]{neurips_2020}
+\makeatletter
+\renewcommand{\@notice}{}
+\makeatother
 \setcitestyle{numbers}
 
 \usepackage[utf8]{inputenc}
@@ -33,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-Character recognition from compact descriptors provides a controlled setting for studying model nonlinearity and complexity. We compare regression, logistic regression, perceptron, SVM, and MLP models on UCI Letter Recognition, selecting configurations on validation data before evaluating the fixed test set. The RBF SVM reaches 97.35\% test accuracy, versus 83.97\% for the linear SVM and 96.45\% for degree-four ridge; medium and deep MLPs reach 95.87\% and 96.11\%. Across five shared validation splits, the RBF SVM averages 96.8\% (s.d. 0.4 points), and gains from additional training data taper at larger sizes. Matched-parameter comparisons favor two-layer over four-layer MLPs, while polynomial expansion raises validation accuracy with feature count and fit cost. Across 20 shared validation splits, RBF exceeds degree-four ridge by 0.79 points; reselecting the MLP learning rate improves repeated test accuracy. Nonlinearity improves classification substantially, but added depth does not guarantee better results.
+Character recognition from compact descriptors provides a controlled setting for studying model nonlinearity and complexity. We compare regression, logistic regression, perceptron, SVM, and MLP models on UCI Letter Recognition, selecting configurations on validation data before evaluating the fixed test set. The RBF SVM reaches 97.35\% test accuracy, versus 83.97\% for the linear SVM and 96.45\% for degree-four ridge; medium and deep MLPs reach 95.87\% and 96.11\%. Across five shared validation splits, the RBF SVM averages 96.8\% (s.d. 0.4 points), and gains from additional training data taper at larger sizes. Matched-parameter comparisons favor two-layer over four-layer MLPs, while polynomial expansion raises validation accuracy with feature count and fit cost. Across 20 shared validation splits, RBF exceeds degree-four ridge by 0.79 points. Nonlinearity improves classification substantially, but added depth does not guarantee better results.
 \end{abstract}
 
 \section{Introduction and Background}
@@ -115,7 +118,7 @@ Figure~\ref{fig:size} shows five validation curves across seven training sizes, 
 
 The model ranking changes with sample size: at 250 examples, MLP and RBF means are 64.5\% and 64.3\% respectively, whereas at 12,000, RBF leads MLP by 2.2 points (96.8\% versus 94.6\%). Polynomial ridge reaches 93.2\% at 12,000, while raw-feature ridge reaches 55.6\%.
 
-The 150-epoch ceiling affected some MLP settings but not all. Across five paired validation splits, the 64--64 MLP at learning rate $10^{-4}$ and L2 $10^{-4}$ averaged 87.8\% at 150 epochs and 94.7\% after convergence; two runs required 1,196 and 1,337 epochs, respectively, and the mean paired gain was 6.93 points. A simple-MLP test run showed no mean accuracy change from 150 to 1,000 epochs. These results show how a compute limit can cap measured performance when a slow-learning configuration needs more than 1,000 epochs, while increasing the ceiling has no gain for a setting that has already converged.
+The 150-epoch ceiling affected some MLP settings but not all. Across five paired validation splits, the 64--64 MLP at learning rate $10^{-4}$ and L2 $10^{-4}$ averaged 87.8\% at 150 epochs and 94.7\% after convergence. Two runs required 1,196 and 1,337 epochs, respectively, and the mean paired gain was 6.93 points. A simple-MLP test run showed no mean accuracy change from 150 to 1,000 epochs. These results show how a compute limit can cap performance for slow-learning configurations, while increasing the ceiling has no gain for a setting that has already converged.
 
 \subsection{Feature use and test errors}
 Validation permutation importance averaged over five splits ranks edge and second-moment features highly for the RBF SVM, degree-three polynomial ridge, and medium MLP (Figure~\ref{fig:features}, Appendix~\ref{app:features}). On the held-out set, exact feature overlap is associated with higher accuracy: the RBF SVM scores 100.0\% on 380 overlapping examples and 97.1\% on 3,620 non-overlapping examples. At the full-pool headline fit, degree-four ridge reaches 96.08\% on non-overlapping examples and the deep MLP 95.73\%. Table~\ref{tab:perletter} shows H has the lowest F1 for all four representative models (logistic regression, degree-three ridge, RBF SVM, and deep MLP with $\eta=0.01$). The largest RBF-SVM confusions are I$\to$J (6), H$\to$D (5), and P$\to$F (5).
@@ -123,10 +126,10 @@ Validation permutation importance averaged over five splits ranks edge and secon
 The mean permutation drop for $y$-edge is largest in all three model families (0.266 for RBF SVM, 0.293 for polynomial ridge, 0.344 for MLP). $x$-edge and $x2bar$ also rank highly. Polynomial ridge additionally relies on ``onpix.'' Logistic accuracy is 95.5\% on overlapping examples and 75.4\% on non-overlapping examples, whereas differences are 2.9 points for RBF SVM and 4.9 for deep MLP.
 
 \subsection{Efficiency and interpretation}
-Polynomial expansion raises validation accuracy and computational cost together: degree three reaches 93.16\% with 968 features, compared with 55.62\% for the 16-feature linear model; degree four reaches 96.31\% with 4,844 features. From degree three to four, fit time rises from $0.46\pm0.02$ to $6.12\pm0.13$ seconds and prediction time from 13.5 to 69.0 ms per 1,000 examples, for a 3.15-point validation gain. In the 12,000-example timing comparison, the RBF SVM uses 5,881 support vectors and the 64--64 MLP has 6,938 trainable parameters. Their measured fit times are $1.023\pm0.011$ and $4.63\pm0.92$ seconds, respectively, while prediction times are $1.045\pm0.012$ seconds for the SVM and $0.00279\pm0.00002$ seconds for the MLP. Under this procedure, MLP fitting is about 4.5 times slower, but its prediction is about 375 times faster. Table~\ref{tab:ridgecomplexity} gives the degree-specific ridge measurements; Table~\ref{tab:complexity} compares cross-family timing. Overall, nonlinearity explains substantial gains, while added depth and compute are not universally beneficial.
+Polynomial ridge accuracy rises from 55.62\% with 16 features to 80.06\% with 152, 93.16\% with 968, and 96.31\% with 4,844 (Table~\ref{tab:ridgecomplexity}). From degree three to four, fit time rises from $0.46\pm0.02$ to $6.12\pm0.13$ seconds and prediction time from 13.5 to 69.0 ms per 1,000 examples, for a 3.15-point validation gain. In the 12,000-example timing comparison, the RBF SVM uses 5,881 support vectors and the 64--64 MLP has 6,938 trainable parameters. Their measured fit times are $1.023\pm0.011$ and $4.63\pm0.92$ seconds, respectively, while prediction times are $1.045\pm0.012$ seconds for the SVM and $0.00279\pm0.00002$ seconds for the MLP. Under this procedure, MLP fitting is about 4.5 times slower, but its prediction is about 375 times faster. Table~\ref{tab:ridgecomplexity} gives the degree-specific ridge measurements; Table~\ref{tab:complexity} compares cross-family timing. Overall, nonlinearity explains substantial gains, while added depth and compute are not universally beneficial.
 
 \section{Conclusion}
-On the UCI Letter Recognition benchmark, nonlinear models and polynomial features improve classification substantially over linear decision rules, with the largest gains between linear and nonlinear models and smaller differences among the strongest nonlinear models. Degree-four ridge reaches 96.45\% test accuracy, close to the 97.35\% RBF SVM, at the cost of a larger expanded representation. Matched-parameter comparisons show that added MLP depth does not guarantee better accuracy, and medium and deep networks remain nearly tied in repeated test comparisons. Reselecting the MLP learning rate improves repeated test accuracy; a higher epoch ceiling materially helps the slowest settings but does not improve settings that have already converged. The results show that representational nonlinearity delivers the largest gains, while model capacity, tuning, convergence, and computational cost shape the remaining trade-offs.
+On the UCI Letter Recognition benchmark, nonlinear models and polynomial features improve classification substantially over linear decision rules, with the largest gains between linear and nonlinear models and smaller differences among the strongest nonlinear models. Degree-four ridge reaches 96.45\% test accuracy, close to the 97.35\% RBF SVM, at the cost of a larger expanded representation. Matched-parameter comparisons show that added MLP depth does not guarantee better accuracy, and medium and deep networks remain nearly tied in repeated test comparisons. A higher epoch ceiling materially helps the slowest settings but does not improve settings that have already converged. The results show that representational nonlinearity delivers the largest gains, while model capacity, tuning, convergence, and computational cost improve performance to a measurable but lesser degree and come with respective tradeoffs.
 
 \clearpage
 \appendix
@@ -339,9 +342,6 @@ MLP & Depth 1--4, widths $16,32,64,128$; one-parameter screens $\eta=10^{-4}$--$
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section*{Broader Impact}
-This study evaluates standard tabular/descriptor classifiers on a synthetic-font character benchmark (UCI Letter Recognition) and does not deploy a production recognition system. On real-world character or document recognition tasks, errors can affect downstream text interpretation, and models trained on synthetic or restricted font sets may exhibit uneven accuracy across character shapes, writing styles, or low-resource scripts.
 
 \clearpage
 \medskip
