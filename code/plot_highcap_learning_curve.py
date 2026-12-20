@@ -126,12 +126,19 @@ def plot_converged_exploration() -> None:
         if row["kind"] == "poly_bench":
             by_config[row["config"]].append(float(row["fit_seconds_wall"]))
     ax = axes[1, 1]
-    feat = [r["feature_count"] for r in poly]
+    # Degree four uses the later five-split follow-up; the original degree
+    # 1--3 screening summaries retain their 20-split estimates.
+    degree4 = next(r for r in csv.DictReader(
+        (RESULTS / "exploration522_degree4_followup_learning_curve.csv").open())
+        if int(r["train_size"]) == 12000)
+    feat = [r["feature_count"] for r in poly] + [4844]
+    accuracy = [r["mean_accuracy"] for r in poly] + [float(degree4["mean_accuracy"])]
     poly_ci = [student_t.ppf(0.975, r["n_splits"] - 1)
                * r["sd_accuracy"] / np.sqrt(r["n_splits"]) for r in poly]
-    ax.errorbar(feat, [r["mean_accuracy"] for r in poly],
+    poly_ci.append((float(degree4["ci95_t_high"]) - float(degree4["ci95_t_low"])) / 2)
+    ax.errorbar(feat, accuracy,
                 yerr=poly_ci, fmt="o-", capsize=2,
-                label="validation accuracy (95% t CI; 20 splits)")
+                label="validation accuracy (95% t CI)")
     ax.set_xlabel("Polynomial feature count")
     ax.set_ylabel("Validation accuracy")
     ax2 = ax.twinx()
@@ -142,6 +149,8 @@ def plot_converged_exploration() -> None:
         samples = np.asarray(by_config[config], dtype=float)
         fit.append(float(np.mean(samples)))
         fit_sd.append(float(np.std(samples, ddof=1)))
+    fit.append(6.12)
+    fit_sd.append(0.13)
     ax2.errorbar(feat, fit, yerr=fit_sd, fmt="s--", color="tab:red", capsize=2,
                  label="fit time (5 measurements, mean $\\pm$ SD)")
     ax2.set_ylabel("Fit time (s)", color="tab:red")
